@@ -1,0 +1,1 @@
+Use this wiki as a place for scratching out ideas related to dashboards.

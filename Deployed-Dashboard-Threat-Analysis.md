@@ -1,4 +1,4 @@
-This document models the threats against dashboards deployed using the 0.1.0.dev version of the Jupyter incubator dashboard extensions. Almost no mind has been paid to the security of deployed dashboards so far, and so this analysis is meant to inform the design and implementation of the first security mechanisms.
+This document models the threats against dashboards deployed *using the 0.1.0.dev version of the Jupyter incubator dashboard extensions*. Almost no mind has been paid to the security of deployed dashboards so far, and so this analysis is meant to inform the design and implementation of the first security mechanisms.
 
 ## System overview
 
@@ -7,31 +7,60 @@ This document models the threats against dashboards deployed using the 0.1.0.dev
 0.1.0.dev
 
 ### Application description
-    A short description of target application/component
+
+A deployed Jupyter dashboard is the result of converting a Jupyter Notebook into a form that can be accessed as a standlone interactive web application. Every deployed dashboard consists of at least the following components: 
+
+* web app frontend 
+* web app backend
+* kernel provider
+* kernel gateway
+* kernel
+
+In addition to these components, a deployed dashboard may touch arbitrary APIs, data, libraries, etc. This is a consequence of the flexibility of the notebooks from which they originate, and probably the biggest challenge for securing deployed dashboards.
 
 ### Additional info
-    Any additional info
+
+None.
 
 ## Implementation Overview
 
 ### Major Components
-    Internal major components of the target system
+
+* Web app frontend - The HTML/CSS/JavaScript that runs in the dashboard user's web browser.
+* Web app backend - The logic that serves up the frontend web assets.
+* Kernel cluster - The web service that provides an API for requesting a kernel gateway.
+* Kernel gateway - The web service that provides an API for requesting a kernel and communicating with it.
+* Kernel - The compute engine that executes dashboard backend code and publishes responses to listeners.
 
 ### Dependent components
-    Dependent components of the target system
+
+* Web app frontend - Thebe, Gridstack, jQuery, lodash
+* Web app backend - PHP web server container
+* Kernel cluster - tmpnb
+* Kernel gateway - Jupyter Notebook
+* Kernel - Python, Scala, Julia, or any other Jupyter language kernel
 
 ### Description
+
     A short description about implementation e.g., language, constraints
 
 ## System assumptions (external dependencies)
-    Any explicit or implicit assumptions
 
-##Security objective
-    Security objectives of the target system
+* The web app backend runs on a web server capable of serving the content over SSL. The web server runs on a secure cloud host.
+* The kernel cluster manager runs on one or more secure cloud hosts. Its API is accessible over SSL as are the APIs of the kernel gateways it spawns.
+* The kernel executes in an environment having all of the necessary libraries for a particular dashboard.
+
+## Security objectives
+
+* Only authorized users should be allowed to load and interact with the dashboard UX.
+* Authorized users should be able to use any interactive widgets the dashboard exposes.
+* Only code from the original notebook should be allowed to execute on the kernel. The dashboard user cannot send arbitrary additional code to the kernel.
+* Only authorized dashboard applications should be allowed to request and communicate with kernels.
+* Only users who have access to the original notebook and the source of the deployed dashboard backend can see the notebook / dashboard code.
 
 ## Data flow
 
-##Entry points
+## Entry points
 
 ### Name - Description
     Data entry and exit points of the target system.

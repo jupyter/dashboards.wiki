@@ -1,4 +1,4 @@
-This document models the threats against dashboards deployed *using the 0.1.0.dev version of the Jupyter incubator dashboard extensions*. Almost no mind has been paid to the security of deployed dashboards so far, and so this analysis is meant to inform the design and implementation of the first security mechanisms.
+This document analyzes the threats against dashboards deployed using the 0.1.0.dev version of the `jupyter_dashboards` extension from https://github.com/jupyter-incubator/dashboards. This early version of the project is built atop components designed to allow anonymous, public access to interactive dashboards. As such, numerous threats and vulernabilities are to be expected. The goal is to document these in order to properly design and implementat the first security mechanisms for private dashboards.
 
 ## System overview
 
@@ -10,7 +10,7 @@ This document models the threats against dashboards deployed *using the 0.1.0.de
 
 A deployed Jupyter dashboard is the result of converting a Jupyter Notebook into a form that can be accessed as a standlone interactive web application. Every deployed dashboard consists of at least the following components: 
 
-* web app frontend 
+* web app frontend
 * web app backend
 * kernel provider
 * kernel gateway
@@ -26,8 +26,8 @@ None.
 
 ### Major Components
 
-* Web app frontend - The HTML/CSS/JavaScript that runs in the dashboard user's web browser.
-* Web app backend - The logic that serves up the frontend web assets.
+* Web app frontend - The HTML/CSS/JavaScript that runs in the dashboard user's web browser and contains the coode from the original notebook in &lt;pre&gt; elements.
+* Web app backend - The web server that returns the dashboard HTML containing the notebook code along configuration information about the kernel cluster and/or kernel gateway. 
 * Kernel cluster - The web service that provides an API for requesting a kernel gateway.
 * Kernel gateway - The web service that provides an API for requesting a kernel and communicating with it.
 * Kernel - The compute engine that executes dashboard backend code and publishes responses to listeners.
@@ -35,9 +35,9 @@ None.
 ### Dependent components
 
 * Web app frontend - Thebe, Gridstack, jQuery, lodash
-* Web app backend - PHP web server container
-* Kernel cluster - tmpnb
-* Kernel gateway - Jupyter Notebook
+* Web app backend - Web server capable of executing PHP and/or serving static web assets
+* Kernel cluster - tmpnb or another component implementing its API
+* Kernel gateway - jupyter/notebook or jupyter-incubator/kernel_gateway
 * Kernel - Python, Scala, Julia, or any other Jupyter language kernel
 
 ### Description
@@ -60,23 +60,42 @@ None.
 
 ## Data flow
 
+1. An anonymous user visits the URL of a deployed dashboard.
+2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to other web assets.
+3. The user's browser establishes
+
 ## Entry points
 
-### Name - Description
-    Data entry and exit points of the target system.
+* Web server hosting the dashboard backend
+* REST API of the kernel cluster
+* REST API of the kernel gateway
+* Websocket connection between the dashboard frontend and the kernel gateway
+* ZeroMQ connections between the kernel gateway and kernel
+* SSH daemons and other administrator access points on the dashboard backend and kernel cluster
 
-##Assets
-    Assets list of the target system
+## Assets
 
-## Trust Levels
+* The dashboard UX
+* Credentials for requesting a kernel gateway from a kernel cluster
+* Credentials for requesting a kernel from a kernel gateway
+* Access to a running kernel
+* Any algorithms expressed in or used by the notebook code
+* Any data accessed by the notebook code
+* Any secrets used by the notebook code
+
+## Trust levels
 
 * Anonymous user
 * Authenticated dashboard user
 * Developer with kernel provider API key
-* Administrator of the dashboard host
-* Administrator of the kernel provider
+* Administrator of the dashboard web host
+* Administrator of the kernel cluster
 
 ## Threats
+
+* A user gains unauthorized access to the dashboard frontend by visiting its URL
+* A user requests a kernel gateway from the kernel cluster for arbitrary use beyond dashboards
+* A user sends arbitrary code to a kernel
 
     Description, agent, consequence, probability, damage
 

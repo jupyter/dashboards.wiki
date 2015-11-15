@@ -40,10 +40,6 @@ None.
 * Kernel gateway - jupyter/notebook or jupyter-incubator/kernel_gateway
 * Kernel - Python, Scala, Julia, or any other Jupyter language kernel
 
-### Description
-
-    A short description about implementation e.g., language, constraints
-
 ## System assumptions (external dependencies)
 
 * The web app backend runs on a web server capable of serving the content over SSL. The web server runs on a secure cloud host.
@@ -61,8 +57,13 @@ None.
 ## Data flow
 
 1. An anonymous user visits the URL of a deployed dashboard.
-2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to other web assets.
-3. The user's browser establishes
+2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to CSS/JS.
+3. The user's browser loades the frontend CSS/JS.
+4. The JS sends a HTTP POST to the configured kernel cluster API.
+5. The kernel cluster launches a kernel gateway and responds with a URL refering to it.
+6. The JS sends a HTTP POST to the kernel gateway API.
+7. The kernel gateway launches a kernel and responds with metadata about it.
+8. The JS establishes a Websocket connection to kernel gateway resource respresenting the communication channel with the launched kernel.
 
 ## Entry points
 
@@ -83,25 +84,34 @@ None.
 * Any data accessed by the notebook code
 * Any secrets used by the notebook code
 
-## Trust levels
+## Threats
+
+* A user gains unauthorized access to the dashboard frontend by visiting its URL
+* A user requests a kernel gateway from the kernel cluster for arbitrary use
+* A user requests a kernel from a kernel gateway for arbitrary use
+* A user sends malicious code to the kernel to delete data, to steal data, to hijack other kernels, to use up cluster resources, etc.
+* A user connects to a running kernel and views and/or changes messages going to/from it
+* A user requests kernel gateways and/or kernels until cluster resources are exhausted
+
+## Vulnerabilities
+
+* Any user can load the dashboard frontend
+* Any user can request a kernel gateway
+* Any user can request a kernel
+* Any user can send commands to any kernel
+* Any user can retrieve code and secrets from the dashboard HTML
+* Any user can send arbitrary code to a kernel
+* Any user can query the kernel cluster for running kernel gateway URLs
+* Any user can query a kernel gateway for running kernel IDs
+* Any user can request an unlimited number of kernel gateways or kernels
+
+## (Desired) Trust levels
 
 * Anonymous user
 * Authenticated dashboard user
 * Developer with kernel provider API key
 * Administrator of the dashboard web host
 * Administrator of the kernel cluster
-
-## Threats
-
-* A user gains unauthorized access to the dashboard frontend by visiting its URL
-* A user requests a kernel gateway from the kernel cluster for arbitrary use beyond dashboards
-* A user sends arbitrary code to a kernel
-
-    Description, agent, consequence, probability, damage
-
-## Vulnerabilities
-
-    Threats that have no countermeasures
 
 ## Planned Countermeasures
 

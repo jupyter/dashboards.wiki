@@ -56,6 +56,8 @@ None.
 
 ## Data flow
 
+TOOD: diagram
+
 1. An anonymous user visits the URL of a deployed dashboard.
 2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to CSS/JS.
 3. The user's browser loades the frontend CSS/JS.
@@ -114,6 +116,8 @@ None.
 * Administrator of the kernel cluster
 
 ## Planned Countermeasures
+
+TODO
 
 ## References
 

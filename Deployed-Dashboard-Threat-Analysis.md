@@ -2,11 +2,11 @@ This document analyzes the threats against dashboards deployed using the 0.1.0.d
 
 ## System overview
 
-### Application version
+### Application Version
 
 0.1.0.dev
 
-### Application description
+### Application Description
 
 A deployed Jupyter dashboard is the result of converting a Jupyter Notebook into a form that can be accessed as a standlone interactive web application. Every deployed dashboard consists of at least the following components: 
 
@@ -18,7 +18,7 @@ A deployed Jupyter dashboard is the result of converting a Jupyter Notebook into
 
 In addition to these components, a deployed dashboard may touch arbitrary APIs, data, libraries, etc. This is a consequence of the flexibility of the notebooks from which they originate, and probably the biggest challenge for securing deployed dashboards.
 
-### Additional info
+### Additional Info
 
 None.
 
@@ -32,7 +32,7 @@ None.
 * Kernel gateway - The web service that provides an API for requesting a kernel and communicating with it.
 * Kernel - The compute engine that executes dashboard backend code and publishes responses to listeners.
 
-### Dependent components
+### Dependent Components
 
 * Web app frontend - Thebe, Gridstack, jQuery, lodash
 * Web app backend - Web server capable of executing PHP and/or serving static web assets
@@ -40,21 +40,21 @@ None.
 * Kernel gateway - jupyter/notebook or jupyter-incubator/kernel_gateway
 * Kernel - Python, Scala, Julia, or any other Jupyter language kernel
 
-## System assumptions (external dependencies)
+## System Assumptions / External Dependencies
 
 * The web app backend runs on a web server capable of serving the content over SSL. The web server runs on a secure cloud host.
 * The kernel cluster manager runs on one or more secure cloud hosts. Its API is accessible over SSL as are the APIs of the kernel gateways it spawns.
 * The kernel executes in an environment having all of the necessary libraries for a particular dashboard.
 
-## Security objectives
+## Security Objectives
 
 * Only authorized users should be allowed to load and interact with the dashboard UX.
 * Authorized users should be able to use any interactive widgets the dashboard exposes.
 * Only code from the original notebook should be allowed to execute on the kernel. The dashboard user cannot send arbitrary additional code to the kernel.
-* Only authorized dashboard applications should be allowed to request and communicate with kernels.
+* Only authorized dashboard applications should be allowed to request and communicate with kernels on a given cluster.
 * Only users who have access to the original notebook and the source of the deployed dashboard backend can see the notebook / dashboard code.
 
-## Data flow
+## Data Flow
 
 1. An anonymous user visits the URL of a deployed dashboard.
 2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to CSS/JS.
@@ -65,7 +65,7 @@ None.
 7. The kernel gateway launches a kernel and responds with metadata about it.
 8. The JS establishes a Websocket connection to kernel gateway resource respresenting the communication channel with the launched kernel.
 
-## Entry points
+## Entry Points
 
 * Web server hosting the dashboard backend
 * REST API of the kernel cluster
@@ -90,10 +90,10 @@ None.
 * A user requests a kernel gateway from the kernel cluster for arbitrary use
 * A user requests a kernel from a kernel gateway for arbitrary use
 * A user sends malicious code to the kernel to delete data, to steal data, to hijack other kernels, to use up cluster resources, etc.
-* A user connects to a running kernel and views and/or changes messages going to/from it
+* A user discovers and connects to a running kernel to views and/or changes messages going to/from it
 * A user requests kernel gateways and/or kernels until cluster resources are exhausted
 
-## Vulnerabilities
+## Current Vulnerabilities
 
 * Any user can load the dashboard frontend
 * Any user can request a kernel gateway
@@ -105,7 +105,7 @@ None.
 * Any user can query a kernel gateway for running kernel IDs
 * Any user can request an unlimited number of kernel gateways or kernels
 
-## (Desired) Trust levels
+## Desired Trust levels
 
 * Anonymous user
 * Authenticated dashboard user
@@ -113,7 +113,23 @@ None.
 * Administrator of the dashboard web host
 * Administrator of the kernel cluster
 
-## Planned Countermeasures
+## Initial Planned Countermeasures
+
+* The dashboard backend requires user authentication before it responds to any other brower request. The dashboard backend uses a session cookie to track authentication.
+* The dashboard frontend does not contain the code from the notebook. Rather, the dashboard backend holds the code and acts as a proxy between the frontend and a kernel.
+* The dashboard backend requests a kernel gateway from a kernel cluster using an API key configured by the developer at deployment time.
+* The dashboard backend requests a kernel from a kernel gateway using an API key configured by the developer at deployment time.
+* Each kernel gateway and kernel has a unique URL that is not easily guessed by other cluster / gateway users.
+* Neither the kernel cluster nor a kernel gateway exposes a list of all running gateway or kernel instances to any user.
+* The dashboard backend only allows widget comm messages on the shell channel from the frontend to the kernel (e.g., from widgets to their backend counterparts).
+
+## Remaining Vulnerabilities
+
+* Unauthorized users can guess weak dashboard credentials, API keys, administrator credentials, etc.
+* Developers with API keys can spawn and use kernels for any purpose, even beyond the original notebook code.
+* Notebook code my grant unintentional permissions to dashboard users (e.g., write access to data stores).
+* Kernel-side processing of widget comm channel messages may have unknown vulernabilities.
+* Administrator access is virtually unlimited.
 
 ## References
 

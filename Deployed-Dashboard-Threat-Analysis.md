@@ -12,7 +12,7 @@ A deployed Jupyter dashboard is the result of converting a Jupyter Notebook into
 
 * web app frontend
 * web app backend
-* kernel provider
+* kernel cluster
 * kernel gateway
 * kernel
 
@@ -111,7 +111,7 @@ TOOD: diagram
 
 * Anonymous user
 * Authenticated dashboard user
-* Developer with kernel provider API key
+* Developer with kernel cluster / kernel gateway API keys
 * Administrator of the dashboard web host
 * Administrator of the kernel cluster
 

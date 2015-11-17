@@ -133,8 +133,6 @@ TOOD: diagram
 * Kernel-side processing of widget comm channel messages may have unknown vulernabilities.
 * Administrator access is virtually unlimited.
 
-TODO
-
 ## References
 
 * https://github.com/shohel02/OpenStack_Threat_Modelling/blob/master/Keystone/Keystone_ThreatAnalysis_HighLevel.md

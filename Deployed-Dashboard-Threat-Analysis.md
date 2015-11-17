@@ -56,6 +56,8 @@ None.
 
 ## Data Flow
 
+TOOD: diagram
+
 1. An anonymous user visits the URL of a deployed dashboard.
 2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to CSS/JS.
 3. The user's browser loades the frontend CSS/JS.
@@ -130,6 +132,8 @@ None.
 * Notebook code my grant unintentional permissions to dashboard users (e.g., write access to data stores).
 * Kernel-side processing of widget comm channel messages may have unknown vulernabilities.
 * Administrator access is virtually unlimited.
+
+TODO
 
 ## References
 

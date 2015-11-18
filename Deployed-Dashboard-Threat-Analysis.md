@@ -117,20 +117,22 @@ TOOD: diagram
 
 ## Initial Planned Countermeasures
 
-* The dashboard backend requires user authentication before it responds to any other brower request. The dashboard backend uses a session cookie to track authentication.
+* The dashboard backend requires user authentication before it responds to any other browser request. The dashboard backend uses a session cookie to track authentication.
 * The dashboard frontend does not contain the code from the notebook. Rather, the dashboard backend holds the code and acts as a proxy between the frontend and a kernel.
 * The dashboard backend requests a kernel gateway from a kernel cluster using an API key configured by the developer at deployment time.
 * The dashboard backend requests a kernel from a kernel gateway using an API key configured by the developer at deployment time.
 * Each kernel gateway and kernel has a unique URL that is not easily guessed by other cluster / gateway users.
 * Neither the kernel cluster nor a kernel gateway exposes a list of all running gateway or kernel instances to any user.
 * The dashboard backend only allows widget comm messages on the shell channel from the frontend to the kernel (e.g., from widgets to their backend counterparts).
+* All services have the ability to run with HTTPS enabled to account for situations when they are not on a secure network or not running behind a proxy with SSL termination.
 
 ## Remaining Vulnerabilities
 
 * Unauthorized users can guess weak dashboard credentials, API keys, administrator credentials, etc.
 * Developers with API keys can spawn and use kernels for any purpose, even beyond the original notebook code.
 * Notebook code my grant unintentional permissions to dashboard users (e.g., write access to data stores).
-* Kernel-side processing of widget comm channel messages may have unknown vulernabilities.
+* Kernel-side processing of widget comm channel messages may have unknown vulnerabilities.
+* Kernels running within a shared cluster may execute code that discovers other kernels and snoops on their ZeroMQ traffic.
 * Administrator access is virtually unlimited.
 
 ## References

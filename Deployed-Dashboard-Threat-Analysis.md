@@ -117,7 +117,7 @@ None.
 
 ## Initial Planned Countermeasures
 
-![](./images/desired.png)
+![](./images/countermeasures.png)
 
 * The dashboard backend requires user authentication before it responds to any other browser request. The dashboard backend uses a session cookie to track authentication.
 * The dashboard frontend does not contain the code from the notebook. Rather, the dashboard backend holds the code and acts as a proxy between the frontend and a kernel.

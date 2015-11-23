@@ -4,7 +4,7 @@ This document analyzes the threats against dashboards deployed using the 0.1.0.d
 
 ### Application Version
 
-0.1.0.dev
+0.1.x.x
 
 ### Application Description
 
@@ -56,7 +56,7 @@ None.
 
 ## Data Flow
 
-TOOD: diagram
+![](./images/countermeasures.png)
 
 1. An anonymous user visits the URL of a deployed dashboard.
 2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to CSS/JS.
@@ -117,6 +117,8 @@ TOOD: diagram
 
 ## Initial Planned Countermeasures
 
+![](./images/desired.png)
+
 * The dashboard backend requires user authentication before it responds to any other browser request. The dashboard backend uses a session cookie to track authentication.
 * The dashboard frontend does not contain the code from the notebook. Rather, the dashboard backend holds the code and acts as a proxy between the frontend and a kernel.
 * The dashboard backend requests a kernel gateway from a kernel cluster using an API key configured by the developer at deployment time.
@@ -130,7 +132,7 @@ TOOD: diagram
 
 * Unauthorized users can guess weak dashboard credentials, API keys, administrator credentials, etc.
 * Developers with API keys can spawn and use kernels for any purpose, even beyond the original notebook code.
-* Notebook code my grant unintentional permissions to dashboard users (e.g., write access to data stores).
+* Notebook code may grant unintentional permissions to dashboard users (e.g., write access to data stores).
 * Kernel-side processing of widget comm channel messages may have unknown vulnerabilities.
 * Kernels running within a shared cluster may execute code that discovers other kernels and snoops on their ZeroMQ traffic.
 * Administrator access is virtually unlimited.

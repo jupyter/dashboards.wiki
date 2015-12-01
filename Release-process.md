@@ -29,6 +29,9 @@ git add .
 git commit -m 'Release 0.3.0'
 git tag 0.3.0
 
+# do the release
+make release
+
 # edit _version.py to bump to 0.3.1.dev
 # then ...
 

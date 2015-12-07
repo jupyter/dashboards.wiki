@@ -1,9 +1,10 @@
 # FAQ
 
-### When will be the first release?
+### When will be the first release (supporting minimally [secure external dashboard deployment](Deployed Dashboard Threat Analysis))?
 
 We don't really have a timeframe of when all this will land, especially since there are dependencies on other Jupyter projects (e.g., ipywidgets has to adopt jupyter-js-services for us to replace Thebe). But we do have a sense, now, of the work that needs to get done and a rough idea of the dependencies. 
 
+See the [Roadmap] page for more detail.
 
 ### How to configure the kernel docker image, for instance to add credentials to connect to Spark?
 

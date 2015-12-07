@@ -27,7 +27,7 @@ None.
 ### Major Components
 
 * Web app frontend - The HTML/CSS/JavaScript that runs in the dashboard user's web browser and contains the coode from the original notebook in &lt;pre&gt; elements.
-* Web app backend - The web server that returns the dashboard HTML containing the notebook code along configuration information about the kernel cluster and/or kernel gateway. 
+* Web app backend - The web server that returns the dashboard HTML containing the notebook code along with configuration information about the kernel cluster and/or kernel gateway. 
 * Kernel cluster - The web service that provides an API for requesting a kernel gateway.
 * Kernel gateway - The web service that provides an API for requesting a kernel and communicating with it.
 * Kernel - The compute engine that executes dashboard backend code and publishes responses to listeners.

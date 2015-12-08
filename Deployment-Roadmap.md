@@ -1,3 +1,14 @@
+## Background
+
+The latest stable `jupyter_dashboards` PyPI release 0.2.0 supports:
+
+* Dashboard layout mode for arranging notebook cell outputs in a grid-like fashion
+* Dashboard view mode for interacting with an assembled dashboard within the Jupyter Notebook
+* Ability to share notebooks with dashboard layout metadata in them with other Jupyter Notebook users
+* Ability to nbconvert a notebook to a separate dashboard web application
+
+This roadmap focuses on improving the security, scalability, and compatibility story of the fourth bullet: notebooks deployed as standalone dashboard applications.
+
 ## Goals
 
 1. Get to a stable set of PyPI releases that implement the initial countermeasures described in the [Deployed Dashboard Threat Analysis](Deployed Dashboard Threat Analysis) in support of the user stories below on Jupyter Notebook 4.x.

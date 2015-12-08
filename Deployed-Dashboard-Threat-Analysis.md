@@ -56,7 +56,7 @@ None.
 
 ## Data Flow
 
-![](./images/countermeasures.png)
+![](./images/current.png)
 
 1. An anonymous user visits the URL of a deployed dashboard.
 2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to CSS/JS.

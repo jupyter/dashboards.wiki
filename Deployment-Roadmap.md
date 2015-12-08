@@ -16,13 +16,13 @@ This roadmap focuses on improving the security, scalability, and compatibility s
 
 ## Definitions
 
-First, some lingo:
+First, some lingo used throughout this document.
 
-* Web app frontend - The HTML/CSS/JavaScript that runs in the dashboard user's web browser .
-* Web app backend - The web server that returns the dashboard frontend assets.
-* Kernel cluster - The web service that provides an API for requesting a kernel gateway.
-* Kernel gateway - The web service that provides an API for requesting a kernel and communicating with it.
-* Kernel - The compute engine that executes dashboard backend code and publishes responses to listeners.
+* Web app frontend - The HTML/CSS/JavaScript that runs in the dashboard user's web browser
+* Web app backend - The web server that returns the dashboard frontend assets (e.g., a NodeJS app)
+* Kernel cluster - The web service that provides an API for requesting a kernel gateway (e.g., tmpnb, binder)
+* Kernel gateway - The web service that provides an API for requesting a kernel and communicating with it (e.g., `jupyter-incubator/kernel_gateway`)
+* Kernel - The compute engine that executes dashboard backend code and publishes responses to listeners (e.g., ipykernel, IRkernel)
 
 ## User Stories
 

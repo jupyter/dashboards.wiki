@@ -5,7 +5,7 @@ The latest stable `jupyter_dashboards` PyPI release 0.2.0 supports:
 * Dashboard layout mode for arranging notebook cell outputs in a grid-like fashion
 * Dashboard view mode for interacting with an assembled dashboard within the Jupyter Notebook
 * Ability to share notebooks with dashboard layout metadata in them with other Jupyter Notebook users
-* Ability to nbconvert a notebook to a separate dashboard web application
+* **Ability to nbconvert a notebook to a separate dashboard web application**
 
 This roadmap focuses on improving the security, scalability, and compatibility story of the fourth bullet: notebooks deployed as standalone dashboard applications.
 
@@ -37,7 +37,7 @@ Bob installs the `jupyter_dashboards`, `jupyter_contentmanagement`, and `jupyter
 * HTTPS or HTTP
 * Require login to dashboard backend
 	* If so, single, shared username/password credentials to require
-* URL of the kernel cluster API and/or kernel gateway API (if not relying on a cluster)
+* URL of the kernel cluster API (or kernel gateway API, if not relying on a cluster)
 * API key to send with all requests to a kernel provider (e.g., tmpnb)
 * API key to send with all requests to a kernel gateway
 

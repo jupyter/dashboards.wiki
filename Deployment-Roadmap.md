@@ -30,7 +30,7 @@ Bob installs the `jupyter_dashboards`, `jupyter_contentmanagement`, and `jupyter
 * API key to send with all requests to a kernel provider (e.g., tmpnb)
 * API key to send with all requests to a kernel gateway
 
-### Ability to Write a Bundler that Deploys Dashboard Node Apps to Cloud Host Foo.com
+### Ability to Write a Bundler that Deploys Dashboard Node Apps to Cloud Host acme.com
 
 TODO: write
 
@@ -67,6 +67,9 @@ The list below is roughly sequenced, with some activities happening in parallel.
 * How do common JS assets get shared among dashboard layout extension, NodeJS dashboard backend, static web app for local deployment, etc. after the refactoring?
 	* Short term: duplication with JS in `jupyter-incubator/dashboards` serving as the master copy
 	* Long term: move the JS bits to a common package
+* How are prerequisites like libraries, kernels, and data used by notebooks satisfied upon deployment?
+	* Using only the freely available, open source assets: manually.
+	* In a "walled garden" solution where the notebook environment, kernel compute cluster, docker registry, package manager, and data store are all known: in an automated fashion by custom bundlers.
 
 ## Work for Goal #2
 

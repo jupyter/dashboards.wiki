@@ -36,29 +36,37 @@ TODO: write
 
 ## Work for Goal #1
 
-TODO: work in progress, links coming
+The list below is roughly sequenced, with some activities happening in parallel.
 
-Roughly sequenced by dependencies, with some activities happening in parallel:
-
-* Implement a new dashboard backend based on NodeJS (`jupyter-incubator/dashboards_nodejs_app`)
-	* Use jupyter-js-services, jupyter-js-output-area instead of Thebe
-	* Support ipywidget based interactive elements
-		* Dependency: ipywidgets 5.0+ (TODO: link)
-	* Keep code hidden from the dashboard user in the app backend, not frontend
-	* Filter all but widget comm messages from the frontend
+* Implement a new dashboard backend based on NodeJS
+	* Initial implementation (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/1)
+		* Use jupyter-js-services, jupyter-js-output-area instead of Thebe
+		* Keep code hidden from the dashboard user in the app backend, not frontend
+		* Filter all but widget comm messages from the frontend
+	* Support ipywidget based interactive elements (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/2)
+		* Dependency: ipywidgets 5.0+ (https://github.com/jupyter-incubator/dashboards/issues/105#issuecomment-155567291)
 	* Support HTTP or HTTPS
 	* Support (optionally) shared username/password login form
-* Implement a new static web app for deployment within Jupyter
-	* Remove thebe in favor of jupyter-js-services
-* Make app conversion, bundling, and deployment pluggable separate from dashboard extension
-	* Define bundler framework in jupyter-incubator/contentmangagement
-	* Implement local deploy option in jupyter-incubator/dashboards_bundlers
-	* Implement node app download in jupyter-incubator/dashboards_bundlers
+* Make notebook conversion, bundling, and deployment pluggable
+	* Define bundler framework in `jupyter-incubator/contentmangagement` (https://github.com/jupyter-incubator/contentmanagement/issues/13)
+	* Port the existing Thebe-based local deployment option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/1)
+	* Implement a bundler that packages the NodeJS app for download in `jupyter-incubator/dashboards_bundlers` (https://github.com/jupyter-incubator/dashboards_bundlers/issues/2)
+		* Dependency: Requires first version of NodeJS backend (above)
 		* Ensure it packages / references declarative widgets properly
-* Remove old bundling code from jupyter-incubator/dashboards once all the pluggable versions are released
+* Implement a new static HTML web app for dashboard deployment within Jupyter
+	* Replace the initial Thebe implementation in `jupyter-incubator/dashboards_bundlers` with one based on jupyter-js-services and jupyter-js-output-area (https://github.com/jupyter-incubator/dashboards_bundlers/issues/3)
+		* Dependency: wait for the NodeJS backend to get it right first (above)
+		* Requirement: must register a session with the Notebook server to allow manual kernel cleanup later via the *Running* tab in the notebook
+* Remove old bundling code from jupyter-incubator/dashboards once all the pluggable versions are released (https://github.com/jupyter-incubator/dashboards/issues/151)
 * Make tmpnb a minimally secured open source reference implementation for the kernel cluster role
 	* Add token auth option to tmpnb (https://github.com/jupyter/tmpnb/issues/189)
-	* Have tmpnb generate and return unique 
+	* Have tmpnb generate and return a unique API key in each `/api/spawn` response (necessary? ID is already unique-ish?)
+
+### Issues
+
+* How do common JS assets get shared among dashboard layout extension, NodeJS dashboard backend, static web app for local deployment, etc. after the refactoring?
+	* Short term: duplication with JS in `jupyter-incubator/dashboards` serving as the master copy
+	* Long term: move the JS bits to a common package
 
 ## Work for Goal #2
 

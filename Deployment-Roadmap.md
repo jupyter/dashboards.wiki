@@ -45,8 +45,8 @@ The list below is roughly sequenced, with some activities happening in parallel.
 		* Filter all but widget comm messages from the frontend
 	* Support ipywidget based interactive elements (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/2)
 		* Dependency: ipywidgets 5.0+ (https://github.com/jupyter-incubator/dashboards/issues/105#issuecomment-155567291)
-	* Support HTTP or HTTPS
-	* Support (optionally) shared username/password login form
+	* Support HTTP or HTTPS (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/3)
+	* Support (optionally) shared username/password login form (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/4)
 * Make notebook conversion, bundling, and deployment pluggable
 	* Define bundler framework in `jupyter-incubator/contentmangagement` (https://github.com/jupyter-incubator/contentmanagement/issues/13)
 	* Port the existing Thebe-based local deployment option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/1)

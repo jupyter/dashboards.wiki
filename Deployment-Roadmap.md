@@ -49,17 +49,20 @@ Bob's deployment looks like the following in the end:
 
 TODO: diagram
 
+### Ability to Write a Bundler that Deploys Dashboard Apps to Cloud Host acme.com
 
-* HTTPS or HTTP
-* Require login to dashboard backend
-	* If so, single, shared username/password credentials to require
-* URL of the kernel cluster API (or kernel gateway API, if not relying on a cluster)
-* API key to send with all requests to a kernel provider (e.g., tmpnb)
-* API key to send with all requests to a kernel gateway
+Cathy works at acme.com. Her company offers cloud hosting for Jupyter Notebook server, web apps, and Jupyter kernels (i.e., kernel cluster + kernel gateway + kernels). She wants to make it easy for users of `jupyter_dashboards` to deploy their notebooks as standalone dashboard web applications at acme.com. Cathy writes a new plugin for `jupyter_cms` that:
 
-### Ability to Write a Bundler that Deploys Dashboard Node Apps to Cloud Host acme.com
+1. Adds a new *Deploy as &rarr; Dashboard on acme.com* menu item
+2. Handles a click on that menu by:
+	* Turning the notebook into a web app for deployment at acme.com
+	* Configuring the app with the URL for the acme.com kernel cluster, API keys to allow the app to access the kernel cluster, specifics about the kernel gateway it needs to request to support the notebook code, etc.
+	* Pushing the app bundle to the acme.com web host
+	* Returning the public URL of the deployed dashboard
 
-TODO: write
+Cathy's acme.com solution looks like the following in the end:
+
+TODO: diagram
 
 ## Work for Goal #1
 

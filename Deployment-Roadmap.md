@@ -24,15 +24,31 @@ First, some lingo used throughout this document.
 * Kernel gateway - The web service that provides an API for requesting a kernel and communicating with it (e.g., `jupyter-incubator/kernel_gateway`)
 * Kernel - The compute engine that executes dashboard backend code and publishes responses to listeners (e.g., ipykernel, IRkernel)
 
+These terms represent "slots" in a solution that enables secure, standalone dashboards. The choice of components that fill these slots (e.g., tmpnb vs binder, IPython kernel vs IRkernel, NodeJS backend vs PHP backend) will vary across use cases. The choice of how to deploy these components (e.g., kernel gateway in Docker containers vs Rocket containers, tmpnb on Swarm vs single host, use of kernel cluster for cross host scaling vs single kernel gateway only) will vary as well.
+
 ## User Stories
 
 ### Ability to Deploy Dashboards within Jupyter Notebook
 
 Alice installs the `jupyter_dashboards`, `jupyter_contentmanagement`, and `jupyter_dashboards_bundlers` extensions for Jupyter Notebook 4.x. She then creates a new notebook. She includes various interactive widgets based on ipywidgets in the notebook. She gives the notebook a dashboard layout. She clicks *File &rarr; Deploy as &rarr; Local Dashboard in Jupyter*. A new browser tab opens and redirects to a `/files/local_dashboards` URL of her Jupyter server. She sees her notebook as a standalone dashboard application. She can share the URL of the dashboard with anyone that has access to her Jupyter instance. She can see and manage running instances of kernels associated with the dashboard in the *Running* tab on the Jupyter Notebook main page.
 
+Alice's deployment looks like the following in the end:
+
+TODO: diagram
+
 ### Ability to Download a Dashboard Node App Bundle
 
-Bob installs the `jupyter_dashboards`, `jupyter_contentmanagement`, and `jupyter_dashboards_bundlers`. He then creates a new notebook. He includes various interactive widgets based on ipywidgets in the notebook. He gives the notebook a dashboard layout. He clicks *File &rarr; Download as &rarr; Dashboard Node App (.zip)*. A new browser tab opens and a zip download commences. Bob opens the zip file and sees a README, Dockerfile, Makefile, and other assets needed to build, configure, and deploy a NodeJS dashboard backend. Bob uses any nconf supported mechanism to configure the app options such as:
+Bob installs the `jupyter_dashboards`, `jupyter_contentmanagement`, and `jupyter_dashboards_bundlers`. He then creates a new notebook. He includes various interactive widgets based on ipywidgets in the notebook. He gives the notebook a dashboard layout. He clicks *File &rarr; Download as &rarr; Dashboard Node App (.zip)*. A new browser tab opens and a zip download commences. Bob opens the zip file and sees a README, Dockerfile, Makefile, and other assets needed to build, configure, and deploy a NodeJS dashboard backend. Bob uses any nconf supported mechanism to *configure* his app in the following manner:
+
+* HTTPS on all connections from browsers
+* Require shared username/password login to access the dashboard web app
+* URL of the kernel cluster that will provision and scale kernel gateways for the dashboard
+* API keys that allow the dashboard backend to request kernel gateways and kernels
+
+Bob's deployment looks like the following in the end:
+
+TODO: diagram
+
 
 * HTTPS or HTTP
 * Require login to dashboard backend

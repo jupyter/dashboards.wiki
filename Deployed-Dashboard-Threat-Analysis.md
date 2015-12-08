@@ -1,4 +1,4 @@
-This document analyzes the threats against dashboards deployed using the 0.1.0.dev version of the `jupyter_dashboards` extension from https://github.com/jupyter-incubator/dashboards. This early version of the project is built atop components designed to allow anonymous, public access to interactive dashboards. As such, numerous threats and vulernabilities are to be expected. The goal is to document these in order to properly design and implementat the first security mechanisms for private dashboards.
+This document analyzes the threats against dashboards deployed using the 0.1.0.dev version of the `jupyter_dashboards` extension from https://github.com/jupyter-incubator/dashboards. This early version of the project is built atop components designed to allow anonymous, public access to interactive dashboards. As such, numerous threats and vulnerabilities are to be expected. The goal is to document these in order to properly design and implementation the first security mechanisms for private dashboards.
 
 ## System overview
 
@@ -8,7 +8,7 @@ This document analyzes the threats against dashboards deployed using the 0.1.0.d
 
 ### Application Description
 
-A deployed Jupyter dashboard is the result of converting a Jupyter Notebook into a form that can be accessed as a standlone interactive web application. Every deployed dashboard consists of at least the following components: 
+A deployed Jupyter dashboard is the result of converting a Jupyter Notebook into a form that can be accessed as a standalone interactive web application. Every deployed dashboard consists of at least the following components: 
 
 * web app frontend
 * web app backend

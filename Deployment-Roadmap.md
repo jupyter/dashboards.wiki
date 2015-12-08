@@ -34,7 +34,7 @@ Alice installs the `jupyter_dashboards`, `jupyter_contentmanagement`, and `jupyt
 
 Alice's deployment looks like the following in the end:
 
-TODO: diagram
+![](images/local_deploy.png)
 
 ### Ability to Download a Dashboard Node App Bundle
 
@@ -45,7 +45,7 @@ Bob installs the `jupyter_dashboards`, `jupyter_contentmanagement`, and `jupyter
 * URL of the kernel cluster that will provision and scale kernel gateways for the dashboard
 * API keys that allow the dashboard backend to request kernel gateways and kernels
 
-Bob's deployment looks like the following in the end:
+Bob then manually deploys his app to his Docker host of choice. In the end, Bob's deployment looks like the following:
 
 TODO: diagram
 
@@ -62,7 +62,7 @@ Cathy works at acme.com. Her company offers cloud hosting for Jupyter Notebook s
 
 Cathy's acme.com solution looks like the following in the end:
 
-TODO: diagram
+![](images/acme_deploy.png)
 
 ## Work for Goal #1
 

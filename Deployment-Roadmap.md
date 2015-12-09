@@ -47,7 +47,9 @@ Bob installs the `jupyter_dashboards`, `jupyter_contentmanagement`, and `jupyter
 
 Bob then manually deploys his app to his Docker host of choice. In the end, Bob's deployment looks like the following:
 
-TODO: diagram
+![](images/download_manual_deploy.png)
+
+The choice of web host, notebook host, and kernel cluster provider are all left up to Bob.
 
 ### Ability to Write a Bundler that Deploys Dashboard Apps to Cloud Host acme.com
 
@@ -60,7 +62,7 @@ Cathy works at acme.com. Her company offers cloud hosting for Jupyter Notebook s
 	* Pushing the app bundle to the acme.com web host
 	* Returning the public URL of the deployed dashboard
 
-Cathy's acme.com solution looks like the following in the end:
+Cathy's acme.com solution looks like the following in the end. Note that it provides one potential solution to Bob's web, notebook, and kernel cluster service needs in the scenario above.
 
 ![](images/acme_deploy.png)
 

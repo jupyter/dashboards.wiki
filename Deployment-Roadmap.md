@@ -76,20 +76,21 @@ The list below is roughly sequenced, with some activities happening in parallel.
 		* Keep code hidden from the dashboard user in the app backend, not frontend
 		* Filter all but widget comm messages from the frontend
 	* Support ipywidget based interactive elements (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/2)
-		* Dependency: ipywidgets 5.0+ (https://github.com/jupyter-incubator/dashboards/issues/105#issuecomment-155567291)
+		* Dependency: ipywidgets 5.0+ (https://github.com/ipython/ipywidgets/pull/264)
 	* Support HTTP or HTTPS (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/3)
 	* Support (optionally) shared username/password login form (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/4)
 * Make notebook conversion, bundling, and deployment pluggable
-	* Define bundler framework in `jupyter-incubator/contentmangagement` (https://github.com/jupyter-incubator/contentmanagement/issues/13)
-	* Port the existing Thebe-based local deployment option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/1)
-	* Implement a bundler that packages the NodeJS app for download in `jupyter-incubator/dashboards_bundlers` (https://github.com/jupyter-incubator/dashboards_bundlers/issues/2)
+	* **DONE** Define bundler framework in `jupyter-incubator/contentmangagement` (https://github.com/jupyter-incubator/contentmanagement/issues/13)
+	* **DONE** Port the existing Thebe-based local deployment option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/1)
+	* **DONE** Port the existing Thebe-based PHP download option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/5)
+* Remove old bundling code from jupyter-incubator/dashboards once all the pluggable versions are released (https://github.com/jupyter-incubator/dashboards/issues/151)
+* Implement a new bundler that packages the NodeJS app for download in `jupyter-incubator/dashboards_bundlers` (https://github.com/jupyter-incubator/dashboards_bundlers/issues/2)
 		* Dependency: Requires first version of NodeJS backend (above)
 		* Ensure it packages / references declarative widgets properly
 * Implement a new static HTML web app for dashboard deployment within Jupyter
 	* Replace the initial Thebe implementation in `jupyter-incubator/dashboards_bundlers` with one based on jupyter-js-services and jupyter-js-output-area (https://github.com/jupyter-incubator/dashboards_bundlers/issues/3)
 		* Dependency: wait for the NodeJS backend to get it right first (above)
 		* Requirement: must register a session with the Notebook server to allow manual kernel cleanup later via the *Running* tab in the notebook
-* Remove old bundling code from jupyter-incubator/dashboards once all the pluggable versions are released (https://github.com/jupyter-incubator/dashboards/issues/151)
 * Make tmpnb a minimally secured open source reference implementation for the kernel cluster role
 	* Add token auth option to tmpnb (https://github.com/jupyter/tmpnb/issues/189)
 	* Have tmpnb generate and return a unique API key in each `/api/spawn` response (necessary? ID is already unique-ish?)

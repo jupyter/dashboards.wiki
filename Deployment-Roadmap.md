@@ -79,11 +79,11 @@ The list below is roughly sequenced, with some activities happening in parallel.
 		* Dependency: ipywidgets 5.0+ (https://github.com/ipython/ipywidgets/pull/264)
 	* Support HTTP or HTTPS (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/3)
 	* Support (optionally) shared username/password login form (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/4)
-* Make notebook conversion, bundling, and deployment pluggable
+* **DONE** Make notebook conversion, bundling, and deployment pluggable
 	* **DONE** Define bundler framework in `jupyter-incubator/contentmangagement` (https://github.com/jupyter-incubator/contentmanagement/issues/13)
 	* **DONE** Port the existing Thebe-based local deployment option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/1)
 	* **DONE** Port the existing Thebe-based PHP download option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/5)
-* Remove old bundling code from jupyter-incubator/dashboards once all the pluggable versions are released (https://github.com/jupyter-incubator/dashboards/issues/151)
+* **DONE** Remove old bundling code from jupyter-incubator/dashboards once all the pluggable versions are released (https://github.com/jupyter-incubator/dashboards/issues/151)
 * Implement a new bundler that packages the NodeJS app for download in `jupyter-incubator/dashboards_bundlers` (https://github.com/jupyter-incubator/dashboards_bundlers/issues/2)
 		* Dependency: Requires first version of NodeJS backend (above)
 		* Ensure it packages / references declarative widgets properly

@@ -71,10 +71,10 @@ Cathy's acme.com solution looks like the following in the end. Note that it prov
 The list below is roughly sequenced, with some activities happening in parallel.
 
 * Implement a new dashboard backend based on NodeJS
-	* Initial implementation (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/1)
+	* **DONE** Initial implementation (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/1)
 		* Use jupyter-js-services, jupyter-js-output-area instead of Thebe
 		* Keep code hidden from the dashboard user in the app backend, not frontend
-		* Filter all but widget comm messages from the frontend
+	* Filter all but widget comm messages from the frontend (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/6)
 	* Support ipywidget based interactive elements (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/2)
 		* Dependency: ipywidgets 5.0+ (https://github.com/ipython/ipywidgets/pull/264)
 	* Support HTTP or HTTPS (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/3)

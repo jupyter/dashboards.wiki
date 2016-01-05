@@ -85,8 +85,8 @@ The list below is roughly sequenced, with some activities happening in parallel.
 	* **DONE** Port the existing Thebe-based PHP download option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/5)
 * **DONE** Remove old bundling code from jupyter-incubator/dashboards once all the pluggable versions are released (https://github.com/jupyter-incubator/dashboards/issues/151)
 * Implement a new bundler that packages the NodeJS app for download in `jupyter-incubator/dashboards_bundlers` (https://github.com/jupyter-incubator/dashboards_bundlers/issues/2)
-		* Dependency: Requires first version of NodeJS backend (above)
-		* Ensure it packages / references declarative widgets properly
+	* Dependency: Requires first version of NodeJS backend (above)
+	* Ensure it packages / references declarative widgets properly
 * Implement a new static HTML web app for dashboard deployment within Jupyter
 	* Replace the initial Thebe implementation in `jupyter-incubator/dashboards_bundlers` with one based on jupyter-js-services and jupyter-js-output-area (https://github.com/jupyter-incubator/dashboards_bundlers/issues/3)
 		* Dependency: wait for the NodeJS backend to get it right first (above)

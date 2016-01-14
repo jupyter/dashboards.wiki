@@ -92,8 +92,8 @@ The list below is roughly sequenced, with some activities happening in parallel.
 		* Dependency: wait for the NodeJS backend to get it right first (above)
 		* Requirement: must register a session with the Notebook server to allow manual kernel cleanup later via the *Running* tab in the notebook
 * Make tmpnb a minimally secured open source reference implementation for the kernel cluster role
-	* Add token auth option to tmpnb (https://github.com/jupyter/tmpnb/issues/189)
-	* Have tmpnb generate and return a unique API key in each `/api/spawn` response (necessary? ID is already unique-ish?)
+	* **DONE** Add token auth option to tmpnb (https://github.com/jupyter/tmpnb/issues/189)
+	* **DONE** Have tmpnb generate and return a unique API key in each `/api/spawn` response (https://github.com/jupyter/tmpnb/pull/205)
 
 ### Issues
 

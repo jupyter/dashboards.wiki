@@ -21,7 +21,7 @@ To make a patch release on a major/minor branch (e.g., 0.3.0):
 # cherry-pick commits into the branch from master
 # if there's multiple comments on master, do this ...
 git checkout master
-git checkout tmp-backport-0.3.x
+git checkout -b tmp-backport-0.3.x
 git rebase -i 0.3.x
 # delete any version bumps or other commits you don't want 
 # in the stable release branch from master

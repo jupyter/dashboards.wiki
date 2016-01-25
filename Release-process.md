@@ -18,9 +18,20 @@ git push origin master
 To make a patch release on a major/minor branch (e.g., 0.3.0):
 
 ```
-git checkout -b 0.3.x
-
 # cherry-pick commits into the branch from master
+# if there's multiple comments on master, do this ...
+git checkout master
+git checkout tmp-backport-0.3.x
+git rebase -i 0.3.x
+# delete any version bumps or other commits you don't want 
+# in the stable release branch from master
+git checkout 0.3.x
+git merge tmp-backport-0.3.x
+git branch -D tmp-backport-0.3.x
+
+# if there's only one or two commits, just use cherry-pick
+# then ...
+git checkout -b 0.3.x
 
 # edit _version.py to remove the trailing 'dev' token
 # then ...

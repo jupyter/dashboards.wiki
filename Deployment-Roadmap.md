@@ -75,7 +75,7 @@ The list below is roughly sequenced, with some activities happening in parallel.
 		* Use jupyter-js-services, jupyter-js-output-area instead of Thebe
 		* Keep code hidden from the dashboard user in the app backend, not frontend
 	* **DONE** Filter all but widget comm messages from the frontend (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/6)
-	* **DONE (using ipywidgets master)** Support ipywidget based interactive elements (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/2)
+	* **WORKING using ipywidgets master** Support ipywidget based interactive elements (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/2)
 		* Dependency: ipywidgets 5.0+ (https://github.com/ipython/ipywidgets/pull/264)
 	* **DONE** Support HTTP or HTTPS (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/3)
 	* **DONE** Support (optionally) shared username/password login form (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/4)

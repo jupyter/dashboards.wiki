@@ -12,7 +12,7 @@ This roadmap focuses on improving the security, scalability, and compatibility s
 ## Goals
 
 1. Get to a stable set of PyPI releases that implement the initial countermeasures described in the [Deployed Dashboard Threat Analysis](Deployed Dashboard Threat Analysis) in support of the user stories below on Jupyter Notebook 4.x.
-2. Take stock of where the Jupyter Workbench (5.0+) implementation stands and synchronize future plans for dashboards with that work.
+2. Take stock of where the Jupyter Lab (5.0+) implementation stands and synchronize future plans for dashboards with that work.
 
 ## Definitions
 
@@ -74,11 +74,11 @@ The list below is roughly sequenced, with some activities happening in parallel.
 	* **DONE** Initial implementation (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/1)
 		* Use jupyter-js-services, jupyter-js-output-area instead of Thebe
 		* Keep code hidden from the dashboard user in the app backend, not frontend
-	* Filter all but widget comm messages from the frontend (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/6)
-	* Support ipywidget based interactive elements (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/2)
+	* **DONE** Filter all but widget comm messages from the frontend (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/6)
+	* **DONE (using ipywidgets master)** Support ipywidget based interactive elements (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/2)
 		* Dependency: ipywidgets 5.0+ (https://github.com/ipython/ipywidgets/pull/264)
-	* Support HTTP or HTTPS (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/3)
-	* Support (optionally) shared username/password login form (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/4)
+	* **DONE** Support HTTP or HTTPS (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/3)
+	* **DONE** Support (optionally) shared username/password login form (https://github.com/jupyter-incubator/dashboards_nodejs_app/issues/4)
 * **DONE** Make notebook conversion, bundling, and deployment pluggable
 	* **DONE** Define bundler framework in `jupyter-incubator/contentmangagement` (https://github.com/jupyter-incubator/contentmanagement/issues/13)
 	* **DONE** Port the existing Thebe-based local deployment option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/1)

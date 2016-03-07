@@ -10,7 +10,7 @@ The last piece has matured to the point where:
 
 1. Alice can write notebook using ipywidgets and lay it out as a dashboard
 2. Alice can one-click deploy the notebook to a pre-configured dashboard server
-3. Bob users can login to the dashboard server and interact with Alice's notebook as a dashboard
+3. Bob can login to the dashboard server and interact with Alice's notebook as a dashboard
 4. Bob cannot see Alice's code or send arbitrary code to a kernel powering Alice's dashboard
 5. Alive can update and one-click redeploy her notebook 
 

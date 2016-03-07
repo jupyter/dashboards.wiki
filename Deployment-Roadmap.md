@@ -1,5 +1,3 @@
-# Deployment Roadmap 
-
 # March 2016 Update
 
 We've completed most of the original roadmap as planned. At the moment we have:
@@ -16,17 +14,19 @@ The last piece has matured to the point where:
 4. Bob cannot send Alice's code or send arbitrary code to a kernel powering Alice's dashboard
 5. Alive can update and one-click redeploy her notebook 
 
-<img src="https://camo.githubusercontent.com/d18d7a9cca36fdc411e6a8e2ca9077806873b168/687474703a2f2f692e696d6775722e636f6d2f6c7267675773642e676966" />
+See https://gist.github.com/parente/527cea0481afe9fabbcd for a demo setup that brings all of the above pieces together. Here's an animation created using that demo setup.
 
-See https://gist.github.com/parente/527cea0481afe9fabbcd for a demo setup that brings all of the above pieces together.
+<img src="https://camo.githubusercontent.com/d18d7a9cca36fdc411e6a8e2ca9077806873b168/687474703a2f2f692e696d6775722e636f6d2f6c7267675773642e676966" />
 
 ## Next Steps
 
-Along the way we learned more about common deployment scenarios and aligned more with the direction Jupyter is headed with respect to interactivity both inside and outside the notebook. Here's our focus for continuing to move the dashboard deployment work forward:
+Along the way we learned more about common deployment scenarios and aligned more with the direction Jupyter is headed with respect to interactivity both inside and outside the notebook. Here's our primary focus for continuing to move the dashboard deployment work forward, subject to change based on user requirements:
 
+* Improve support for interactivity widgets beyond ipywidgets to support declarative widgets (https://github.com/jupyter-incubator/dashboards_server/issues/133, https://github.com/jupyter-incubator/declarativewidgets/issues/141#issuecomment-192493710) and possibly other libraries not built atop ipywidgets (e.g., matplotlib, bokeh, plot.ly: https://github.com/jupyter-incubator/dashboards_server/issues/108)
+* Move beyond a single user, shared auth scheme to support multiple user accounts with pluggable authentication (https://github.com/jupyter-incubator/dashboards_server/issues/123)
+* Take an initial pass at user authorization levels for dashboard access (https://github.com/jupyter-incubator/dashboards_server/issues/124)
 * Redo the threat analysis on the 0.4.0 version of the [Jupyter dashboards server](https://github.com/jupyter-incubator/dashboards_server)
-* TODO: continue here
-
+* Continue to work with the rest of the Jupyter community on how to move dashboards beyond incubation
 
 # December 2015
 

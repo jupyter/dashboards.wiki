@@ -26,7 +26,7 @@ Along the way we learned more about common deployment scenarios and aligned more
 * Move beyond a single user, shared auth scheme to support multiple user accounts with pluggable authentication (https://github.com/jupyter-incubator/dashboards_server/issues/123)
 * Take an initial pass at user authorization levels for dashboard access (https://github.com/jupyter-incubator/dashboards_server/issues/124)
 * Redo the threat analysis on the 0.4.0 version of the [Jupyter dashboards server](https://github.com/jupyter-incubator/dashboards_server)
-* Continue to work with the rest of the Jupyter community on how to move dashboards beyond incubation
+* Continue to work with the rest of the Jupyter community on how to move dashboards beyond incubation (e.g., see [Spring dev meeting agenda](https://jupyter.hackpad.com/Spring-2016-all-hands-Dev-Meeting-Agenda-h0y1TIAWxz1))
 
 # December 2015
 

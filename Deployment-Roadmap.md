@@ -1,3 +1,35 @@
+# Deployment Roadmap 
+
+# March 2016 Update
+
+We've completed most of the original roadmap as planned. At the moment we have:
+
+* [jupyter/dashboards](https://github.com/jupyter-incubator/dashboards), for arranging notebook outputs in a grid-layout (this repo)
+* [jupyter/dashboards_bundlers](https://github.com/jupyter-incubator/dashboards_bundlers), for bundling notebooks and associated assets for deployment as dashboards
+* [jupyter/dashboards_server](https://github.com/jupyter-incubator/dashboards_server), serving notebook-defined dashboards as standalone web apps
+
+The last piece has matured to the point where:
+
+1. Alice can write notebook using ipywidgets and lay it out as a dashboard
+2. Alice can one-click deploy the notebook to a pre-configured dashboard server
+3. Bob users can login to the dashboard server and interact with Alice's notebook as a dashboard
+4. Bob cannot send Alice's code or send arbitrary code to a kernel powering Alice's dashboard
+5. Alive can update and one-click redeploy her notebook 
+
+<img src="https://camo.githubusercontent.com/d18d7a9cca36fdc411e6a8e2ca9077806873b168/687474703a2f2f692e696d6775722e636f6d2f6c7267675773642e676966" />
+
+See https://gist.github.com/parente/527cea0481afe9fabbcd for a demo setup that brings all of the above pieces together.
+
+## Next Steps
+
+Along the way we learned more about common deployment scenarios and aligned more with the direction Jupyter is headed with respect to interactivity both inside and outside the notebook. Here's our focus for continuing to move the dashboard deployment work forward:
+
+* Redo the threat analysis on the 0.4.0 version of the [Jupyter dashboards server](https://github.com/jupyter-incubator/dashboards_server)
+* TODO: continue here
+
+
+# December 2015
+
 ## Background
 
 The latest stable `jupyter_dashboards` PyPI release 0.2.0 supports:

@@ -84,14 +84,14 @@ The list below is roughly sequenced, with some activities happening in parallel.
 	* **DONE** Port the existing Thebe-based local deployment option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/1)
 	* **DONE** Port the existing Thebe-based PHP download option from `jupyter-incubator/dashboards` to `jupyter-incubator/dashboards_bundlers` as PoC (https://github.com/jupyter-incubator/dashboards_bundlers/issues/5)
 * **DONE** Remove old bundling code from jupyter-incubator/dashboards once all the pluggable versions are released (https://github.com/jupyter-incubator/dashboards/issues/151)
-* Implement a new bundler that packages the NodeJS app for download in `jupyter-incubator/dashboards_bundlers` (https://github.com/jupyter-incubator/dashboards_bundlers/issues/2)
-	* Dependency: Requires first version of NodeJS backend (above)
-	* Ensure it packages / references declarative widgets properly
-* Implement a new static HTML web app for dashboard deployment within Jupyter
+* ~~Implement a new bundler that packages the NodeJS app for download in `jupyter-incubator/dashboards_bundlers` (https://github.com/jupyter-incubator/dashboards_bundlers/issues/2)~~
+	* ~~Dependency: Requires first version of NodeJS backend (above)~~
+	* ~~Ensure it packages / references declarative widgets properly~~
+* **HOLD** Implement a new static HTML web app for dashboard deployment within Jupyter
 	* Replace the initial Thebe implementation in `jupyter-incubator/dashboards_bundlers` with one based on jupyter-js-services and jupyter-js-output-area (https://github.com/jupyter-incubator/dashboards_bundlers/issues/3)
 		* Dependency: wait for the NodeJS backend to get it right first (above)
 		* Requirement: must register a session with the Notebook server to allow manual kernel cleanup later via the *Running* tab in the notebook
-* Make tmpnb a minimally secured open source reference implementation for the kernel cluster role
+* **DONE** Make tmpnb a minimally secured open source reference implementation for the kernel cluster role
 	* **DONE** Add token auth option to tmpnb (https://github.com/jupyter/tmpnb/issues/189)
 	* **DONE** Have tmpnb generate and return a unique API key in each `/api/spawn` response (https://github.com/jupyter/tmpnb/pull/205)
 

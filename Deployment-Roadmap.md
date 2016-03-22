@@ -22,8 +22,8 @@ See https://gist.github.com/parente/527cea0481afe9fabbcd for a demo setup that b
 
 Along the way we learned more about common deployment scenarios and aligned more with the direction Jupyter is headed with respect to interactivity both inside and outside the notebook. Here's our primary focus for continuing to move the dashboard deployment work forward, subject to change based on user requirements:
 
-* Improve support for interactive widgets beyond ipywidgets to support declarative widgets (https://github.com/jupyter-incubator/dashboards_server/issues/133, https://github.com/jupyter-incubator/declarativewidgets/issues/141#issuecomment-192493710) and possibly other libraries not built atop ipywidgets (e.g., matplotlib, bokeh, plot.ly: https://github.com/jupyter-incubator/dashboards_server/issues/108)
-* Move beyond a single user, shared auth scheme to support multiple user accounts with pluggable authentication (https://github.com/jupyter-incubator/dashboards_server/issues/123)
+* **DONE as of declwidgets 0.5.0 release** Improve support for interactive widgets beyond ipywidgets to support declarative widgets (https://github.com/jupyter-incubator/dashboards_server/issues/133, https://github.com/jupyter-incubator/declarativewidgets/issues/141#issuecomment-192493710) and possibly other libraries not built atop ipywidgets (e.g., matplotlib, bokeh, plot.ly: https://github.com/jupyter-incubator/dashboards_server/issues/108)
+* **DONE** Move beyond a single user, shared auth scheme to support multiple user accounts with pluggable authentication (https://github.com/jupyter-incubator/dashboards_server/issues/123)
 * Take an initial pass at user authorization levels for dashboard access (https://github.com/jupyter-incubator/dashboards_server/issues/124)
 * Redo the threat analysis on the 0.4.0 version of the [Jupyter dashboards server](https://github.com/jupyter-incubator/dashboards_server)
 * Continue to work with the rest of the Jupyter community on how to move dashboards beyond incubation (e.g., see [Spring dev meeting agenda](https://jupyter.hackpad.com/Spring-2016-all-hands-Dev-Meeting-Agenda-h0y1TIAWxz1))

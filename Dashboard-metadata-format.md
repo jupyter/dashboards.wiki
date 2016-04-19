@@ -12,12 +12,12 @@ This page documents the format of the metadata the Jupyter dashboards incubator 
 ```
 {
   "metadata": {
-    "urth": {                                                          // original project codename
-      "dashboard": {                                                   // dashboard tool in the project
-        "layout": "grid|report",                                       // see grid and report layout sections
-        "cellMargin": <int:10>,                                        // 
-        "defaultCellHeight": <int:20>,                                 //
-        "maxColumns": <int:12>                                         // total number of logical columns
+    "urth": {                                         // original project codename
+      "dashboard": {                                  // dashboard tool in the project
+        "layout": "grid|report",                      // see grid and report layout sections
+        "cellMargin": <int:10>,                       // 
+        "defaultCellHeight": <int:20>,                //
+        "maxColumns": <int:12>                        // total number of logical columns
       }
     }
   },
@@ -26,11 +26,11 @@ This page documents the format of the metadata the Jupyter dashboards incubator 
       "metadata": {
         "urth": {
           "dashboard": {
-            "hidden": <bool:false>,                                    // if the output/widget area is visible in the layout
-            "row": <int:0>,                                            // logical row position
-            "col": <int:0>,                                            // logical column position
-            "width": <int:6>,                                          // logical width
-            "height": <int:2>                                          // logical height
+            "hidden": <bool:false>,                   // if the output/widget area is visible in the layout
+            "row": <int:0>,                           // logical row position
+            "col": <int:0>,                           // logical column position
+            "width": <int:6>,                         // logical width
+            "height": <int:2>                         // logical height
           }
         }
       }

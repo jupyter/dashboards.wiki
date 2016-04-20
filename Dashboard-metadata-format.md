@@ -1,13 +1,15 @@
 # DRAFT
 
-This page documents the format of the metadata the Jupyter dashboards incubator extensions currently read/write as of version 0.4.0 of `jupyter-incubator/dashboards`. [This format will change](https://github.com/jupyter/roadmap/pull/8/files#diff-04c6e90faac2675aa89e2176d2eec7d8R220) ahead of the 1.0 release of the dashboard layout extension.
+This page documents:
 
-## TODO
+1. The fields written to notebook documents (`.ipynb` files) by the `jupyter-incubator/dashboards` extension as of version 0.4.0
+2. The interpretation of these fields to render a notebook as a dashboard used in `jupyter-incubator/dashboards`, `jupyter-incubator/dashboards_bundlers`, and `jupyter-incubator/dashboards_server`
 
-* layout mode descriptions of coordinates and viewport
-* real JSON schema
+[This format will almost certainly change](https://github.com/jupyter/roadmap/pull/8/files#diff-04c6e90faac2675aa89e2176d2eec7d8R220) ahead of the 1.0 release of the dashboard layout extension.
 
-## Critical Fields
+## Notebook Fields
+
+The following snippet of JSON shows the fields read and written by the dashboard projects. The more formal JSON Schema appears at the bottom of this post.
 
 ```
 {
@@ -38,3 +40,21 @@ This page documents the format of the metadata the Jupyter dashboards incubator 
   ]
 }
 ```
+
+## Rendering
+
+A dashboard renderer is responsible for reading the notebook document, executing cell inputs, and placing *cell outputs* in a *dashboard layout*. *Cell outputs* include anything that Jupyter Notebook 4.x renders in the cell output subarea or cell widget subarea in response to kernel messages or client-side events. A *dashboard layout* defines how cell outputs are positioned and sized with respect to one another.
+
+There are two defined layout types, report and grid. The notebook can have one and only one layout associated with it indicated in the `metadata.urth.dashboard.layout` field. A renderer must read this field and then adhere to these constraints in order to render a conforming layout.
+
+### Report Layout
+
+* All cell inputs execute in the order defined by the notebook `cells` array.
+* Cell outputs appear on the screen arranged top-to-bottom in order of execution.
+* Cell outputs are spaced vertically so that no two cell outputs overlap on initial render, and so that there is a renderer determined amount of whitespace between cell outputs.
+* Cell outputs that have variable width (e.g., text) are constrained (or not) according to the whims of the renderer.
+* Cells that have a true value in the field `urth.dashboard.hidden` do not appear in the layout and reserve no space in the layout.
+
+#### Grid Layout
+
+TODO:

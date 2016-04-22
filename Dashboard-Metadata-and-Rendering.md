@@ -72,7 +72,7 @@ The renderer:
 * Must execute cell inputs in the order defined by the notebook `cells` array.
 * Must not render nor reserve space for cells that have `urth.dashboard.hidden=true`.
 * Must define a logical grid with an unbounded number of rows and `urth.dashboard.maxColumns` columns per row.
-* Must define a sreen viewport with infinite height and a renderer determined width (e.g., browser width, responsive container element, fixed width).
+* Must define a screen viewport with infinite height and a renderer determined width (e.g., browser width, responsive container element, fixed width).
 * Must map the grid origin (row zero, column zero) to the top left corner of the viewport.
 * Must allocate `urth.dashboard.defaultCellHeight` pixels of space in the viewport to each grid row.
 * Must allocate a fixed, renderer determined number of pixels in the viewport to each grid column.

@@ -58,7 +58,7 @@ To show a proper report layout, the renderer:
 * Must arrange cell outputs top-to-bottom in order of execution (i.e., stacked vertically).
 * Must space cell outputs vertically so that they do overlap at any time (e.g., a plot in the top-most cell should not overlap Markdown in the next down cell nor any cell below that).
 * Should allow interactive widgets in cell outputs to render content that does overlap other cells (e.g., popups).
-* Should wrap cell outputs that have variable length content (e.g., text) at a renderer determined width (e.g., browser width, responsive container element, fixed width).
+* Should wrap cell outputs that have variable length content (e.g., text) at a renderer-determined width (e.g., browser width, responsive container element, fixed width).
 * Should include a fixed amount of vertical whitespace between cell outputs.
 
 #### Grid Layout
@@ -72,10 +72,10 @@ The renderer:
 * Must execute cell inputs in the order defined by the notebook `cells` array.
 * Must not render nor reserve space for cells that have `urth.dashboard.hidden=true`.
 * Must define a logical grid with an unbounded number of rows and `urth.dashboard.maxColumns` columns per row.
-* Must define a screen viewport with infinite height and a renderer determined width (e.g., browser width, responsive container element, fixed width).
+* Must define a screen viewport with infinite height and a renderer-determined width (e.g., browser width, responsive container element, fixed width).
 * Must map the grid origin (row zero, column zero) to the top left corner of the viewport.
 * Must allocate `urth.dashboard.defaultCellHeight` pixels of space in the viewport to each grid row.
-* Must allocate a fixed, renderer determined number of pixels in the viewport to each grid column.
+* Must allocate a fixed, renderer-determined number of pixels in the viewport to each grid column.
 * Must place a cell's outputs in the `urth.dashboard.row` and `urth.dashboard.col` slot in the grid.
 * Must allocate `urth.dashboard.width` columns and `urth.dashboard.height` rows of space in the grid for a cell's output.
 * Must separate each slot in the grid on the screen by `urth.dashboard.cellMargin` pixels.

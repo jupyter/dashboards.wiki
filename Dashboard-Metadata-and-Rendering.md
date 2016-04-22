@@ -1,5 +1,3 @@
-# DRAFT
-
 This page documents:
 
 1. The fields written to notebook documents (`.ipynb` files) by the `jupyter-incubator/dashboards` extension as of version 0.4.0
@@ -45,11 +43,15 @@ The following snippet of JSON shows the fields read and written by the dashboard
 
 A dashboard renderer is responsible for reading the notebook document, executing cell inputs, and placing *cell outputs* in a *dashboard layout*. *Cell outputs* include anything that Jupyter Notebook 4.x renders in the cell output subarea or cell widget subarea in response to kernel messages or client-side events. A *dashboard layout* defines how cell outputs are positioned and sized with respect to one another.
 
-There are two defined layout types, report and grid. The notebook can have one and only one layout associated with it indicated in the `metadata.urth.dashboard.layout` field. A renderer must read this field and then adhere to these constraints in order to render a conforming layout.
+The notebook can have one and only one layout associated with it indicated in the `metadata.urth.dashboard.layout` field. There are two defined layout types, report and grid, described in the sections below.
 
 ### Report Layout
 
-The renderer:
+The report layout stacks cell outputs top-to-bottom, hiding cells that are marked as hidden. The height of each cell varies sizes to contain its content. The width of all cells is equivalent and set by the renderer.
+
+![](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/dashboard_rendering/report_layout.png)
+
+To show a proper report layout, the renderer:
 
 * Must execute cell inputs in the order defined by the notebook `cells` array.
 * Must not render nor reserve space for cells that have `urth.dashboard.hidden=true`.
@@ -60,6 +62,10 @@ The renderer:
 * Should include a fixed amount of vertical whitespace between cell outputs.
 
 #### Grid Layout
+
+The grid layout positions cells in a grid of infinitely many rows and a fixed number of columns. The width and height of each cell is expressed in terms of these rows and columns. The physical height of each row is a fixed value while the width of each column is set by the renderer.
+
+![](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/dashboard_rendering/grid_layout.png)
 
 The renderer:
 

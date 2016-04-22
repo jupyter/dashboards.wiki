@@ -51,8 +51,8 @@ There are two defined layout types, report and grid. The notebook can have one a
 
 The renderer:
 
-* Must execute a cell inputs in the order defined by the notebook `cells` array.
-* Must not render or reserve space for cells that have `urth.dashboard.hidden=true`.
+* Must execute cell inputs in the order defined by the notebook `cells` array.
+* Must not render nor reserve space for cells that have `urth.dashboard.hidden=true`.
 * Must arrange cell outputs top-to-bottom in order of execution (i.e., stacked vertically).
 * Must space cell outputs vertically so that they do overlap at any time (e.g., a plot in the top-most cell should not overlap Markdown in the next down cell nor any cell below that).
 * Should allow interactive widgets in cell outputs to render content that does overlap other cells (e.g., popups).
@@ -63,14 +63,14 @@ The renderer:
 
 The renderer:
 
-* Must execute a cell inputs in the order defined by the notebook `cells` array.
-* Must not render or reserve space for cells that have `urth.dashboard.hidden=true`.
+* Must execute cell inputs in the order defined by the notebook `cells` array.
+* Must not render nor reserve space for cells that have `urth.dashboard.hidden=true`.
 * Must define a logical grid with an unbounded number of rows and `urth.dashboard.maxColumns` columns per row.
-* Must define row zero, column zero as the top-left of the grid on the screen.
-* Must allocate `urth.dashboard.defaultCellHeight` pixels of space to each logical row.
-* Must allocate a fixed, renderer determined number of pixels to each logical column.
+* Must define a sreen viewport with infinite height and a renderer determined width (e.g., browser width, responsive container element, fixed width).
+* Must map the grid origin (row zero, column zero) to the top left corner of the viewport.
+* Must allocate `urth.dashboard.defaultCellHeight` pixels of space in the viewport to each grid row.
+* Must allocate a fixed, renderer determined number of pixels in the viewport to each grid column.
 * Must place a cell's outputs in the `urth.dashboard.row` and `urth.dashboard.col` slot in the grid.
-* Must allocate `urth.dashboard.width` columns and `urth.dashboard.height` rows of space in the grid for each cell's outputs.
-* Must allocate TODO: padding
-* Should TODO: total width
-* May clip, scale, wrap, or let overflow cell output that is bigger than its allocated space in the grid.
+* Must allocate `urth.dashboard.width` columns and `urth.dashboard.height` rows of space in the grid for a cell's output.
+* Must separate each slot in the grid on the screen by `urth.dashboard.cellMargin` pixels.
+* May clip, scale, wrap, or let overflow cell output that is bigger than its allocated space on the screen.

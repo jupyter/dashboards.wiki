@@ -18,6 +18,14 @@ See https://gist.github.com/parente/527cea0481afe9fabbcd for a demo setup that b
 
 <img src="https://camo.githubusercontent.com/d18d7a9cca36fdc411e6a8e2ca9077806873b168/687474703a2f2f692e696d6775722e636f6d2f6c7267675773642e676966" />
 
+The basic building blocks of this setup appear are depicted here:
+
+![Diagram of components for deploying standalone dashboards](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/jupyter_box_demo.png)
+
+With additional detail added:
+
+![Detailed diagram of components for deploying standalone dashboards](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/jupyter_box_demo_details.png)
+
 ## Next Steps
 
 Along the way we learned more about common deployment scenarios and aligned more with the direction Jupyter is headed with respect to interactivity both inside and outside the notebook. Here's our primary focus for continuing to move the dashboard deployment work forward, subject to change based on user requirements:

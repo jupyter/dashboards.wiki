@@ -3,7 +3,7 @@ This page documents:
 1. The fields written to notebook documents (`.ipynb` files) by the `jupyter-incubator/dashboards` extension as of version 0.4.0
 2. The interpretation of these fields used in `jupyter-incubator/dashboards`, `jupyter-incubator/dashboards_bundlers`, and `jupyter-incubator/dashboards_server` to render a notebook as a dashboard.
 
-[This format will almost certainly change](https://github.com/jupyter/roadmap/pull/8/files#diff-04c6e90faac2675aa89e2176d2eec7d8R220) ahead of the 1.0 release of the dashboard layout extension.
+[This format will almost certainly change](https://github.com/jupyter/roadmap/pull/8/files#diff-04c6e90faac2675aa89e2176d2eec7d8R220) ahead of the 1.0 release of the dashboard layout extension (e.g., replacing the old `urth` moniker.)
 
 ## Notebook Fields
 

@@ -1,3 +1,4 @@
+```
 Hi all,
 
 We released jupyter_dashboards v0.5.0 and jupyter_dashboards_bundlers v0.5.0 on April 26, 2016.
@@ -46,3 +47,4 @@ Try the demos on our tmpnb site at http://jupyter.cloudet.xyz or in a Binder at 
 Please don't hesitate to report issues in our GitHub issue trackers.
 
 Cheers!
+```

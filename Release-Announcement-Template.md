@@ -1,7 +1,11 @@
 ```
+[ANN] jupyter_dashboards v0.5.0 and jupyter_dashboards_bundlers v0.7.0
+```
+
+```
 Hi all,
 
-We released jupyter_dashboards v0.5.0 and jupyter_dashboards_bundlers v0.5.0 on April 26, 2016.
+We recently released jupyter_dashboards v0.5.0 and jupyter_dashboards_bundlers v0.7.0.
 
 What are they?
 --------------
@@ -18,21 +22,24 @@ Both are part of the larger dashboards effort in jupyter-incubator which covers:
 
 These components also have close ties to jupyter-incubator/declarativewidgets which provides one way (but not the only way) of enabling rich interactivity in notebook-defined dashboards.
 
-jupyter_dashboards release notes
---------------------------------
+jupyter_dashboards changes
+--------------------------
 
 * Add report layout for simple top-to-bottom, full-width dashboards
 * Add buttons to move a cell to the top, bottom, or notebook order in layout mode
 * Fix bokeh example race condition
 * Fix browser scrolling when dragging cells in layout view
+* Document the extension notebook metadata and rendering format on the wiki
 * Make compatible with Jupyter Notebook 4.0.x to 4.2.x
 
-jupyter_dashboards_bundlers release notes
------------------------------------------
+jupyter_dashboards_bundlers changes
+-----------------------------------
 
+* Fix dashboard server bundle compatibility with jupyter-incubator/declarativewidgets>=0.5.0
 * Add support for report layout in Thebe-based deployments
 * Add bundler to download a zip for deployment on jupyter-incubator/dashboards_server
 * Improve documentation about bundling associated assets
+* Deprecate Thebe-based bundlers
 * Make compatible with Jupyter Notebook 4.0.x to 4.2.x
 
 Getting Started

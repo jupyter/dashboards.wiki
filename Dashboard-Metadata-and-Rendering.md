@@ -27,10 +27,12 @@ The following snippet of JSON shows the fields read and written by the dashboard
         "urth": {
           "dashboard": {
             "hidden": <bool:false>,       // if the cell output+widget area are visible in the layout
-            "row": <uint:0>,              // in grid layout, logical row position
-            "col": <uint:0>,              // in grid layout, logical column position
-            "width": <uint:6>,            // in grid layout, logical width
-            "height": <uint:2>            // in grid layout, logical height
+            "layout" : {
+              "row": <uint:0>,              // in grid layout, logical row position
+              "col": <uint:0>,              // in grid layout, logical column position
+              "width": <uint:6>,            // in grid layout, logical width
+              "height": <uint:2>            // in grid layout, logical height
+            }
           }
         }
       }

@@ -1,9 +1,21 @@
 This page documents:
 
-1. The fields written to notebook documents (`.ipynb` files) by the `jupyter-incubator/dashboards` extension as of version 0.4.0
+1. The fields written to notebook documents (`.ipynb` files) by the `jupyter-incubator/dashboards` extension
 2. The interpretation of these fields used in `jupyter-incubator/dashboards`, `jupyter-incubator/dashboards_bundlers`, and `jupyter-incubator/dashboards_server` to render a notebook as a dashboard.
 
-[This format will almost certainly change](https://github.com/jupyter/roadmap/pull/8/files#diff-04c6e90faac2675aa89e2176d2eec7d8R220) ahead of the 1.0 release of the dashboard layout extension (e.g., replacing the old `urth` moniker.)
+The v0 spec is currently in use across the incubating dashboard projects. It evolved as the projects evolved and deserves revision based on lessons learned. We are drafting v1 of the spec in order to remove old monikers, make room for future improvements (e.g., aligning with [a layout specification adopted by the community](https://github.com/jupyter/enhancement-proposals/pull/15)), and [progress the incubating projects toward graduation](https://github.com/jupyter/roadmap/pull/8/files#diff-04c6e90faac2675aa89e2176d2eec7d8R220).
+
+# Spec v1 (DRAFT)
+
+## Notebook Fields
+
+TODO
+
+## Rendering
+
+TODO
+
+# Spec v0 (CURRENT)
 
 ## Notebook Fields
 

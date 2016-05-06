@@ -34,7 +34,7 @@ The v0 spec is currently in use across the incubating dashboard projects. It evo
   "cells": [
     {
       "metadata": {
-        "layouts": {
+        "extensions": {
           "jupyter_dashboards": {
             "views": {
               "<str: tool defined ID 1>": {          // if present, means this cell has been processed

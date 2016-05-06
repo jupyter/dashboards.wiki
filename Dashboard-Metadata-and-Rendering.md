@@ -9,7 +9,56 @@ The v0 spec is currently in use across the incubating dashboard projects. It evo
 
 ## Notebook Fields
 
-TODO
+```
+{
+  "metadata": {                             // notebook level metadata
+    "layouts": {                            // per enhancement proposal
+      "jupyter_dashboards" : {              // pypi package name
+        "defaultView": "<str:views key>",   // view to show if render
+        "views": {
+          "default-grid": {                 // app-assigned, unique layout ID
+            "name": "<str>",                // user assigned, unique human readable name
+            "type": "grid",
+            "cellMargin": <uint:10>,        // margin between cells in pixels
+            "cellHeight": <uint:20>,        // height in pixels of a logical row
+            "numColumns": <uint:12>         // total number of logical columns
+            "viewport": {                   // optional
+              "width": <uint>,              // optional
+              "height": <uint>              // optional
+            }
+          },
+          "default-report": {
+            "name": "Report",
+            "type": "report"
+          }
+        }
+      }
+    }
+  },
+  "cells": [
+    {
+      "metadata": {
+        "layouts": {
+          "jupyter_dashboards": {
+            "views": {
+              "default-grid": {          // if present, means this cell has been processed
+                "hidden": <bool:false>,  // if cell output+widget are visible in the layout
+                "row": <uint:0>,         // logical row position
+                "col": <uint:0>,         // logical column position
+                "width": <uint:6>,       // logical width
+                "height": <uint:2>       // logical height
+              },
+              "default-report": {
+                "hidden": <bool:false>,  // if cell output+widget are visible in the layout
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
+```
 
 ## Rendering
 

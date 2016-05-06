@@ -14,6 +14,7 @@ The v0 spec is currently in use across the incubating dashboard projects. It evo
   "metadata": {                             // notebook level metadata
     "extensions": {                         // per enhancement proposal
       "jupyter_dashboards" : {              // pypi package name
+        "version": "1",                     // metadata format version
         "activeView": "<str:views key>",    // view to show when rendering if no picker is shown to the user
         "views": {
           "<str: tool defined ID 1>": {     // tool-assigned, unique layout ID

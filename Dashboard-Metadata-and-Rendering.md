@@ -11,6 +11,8 @@ The v0 spec is currently in use across the incubating dashboard projects. It evo
 
 The following snippet of JSON shows the fields read and written by the dashboard projects. A more formal JSON schema appears later in this document.
 
+TODO: include version number or not? if so, where do they reside?
+
 ```
 {
   "metadata": {                             // notebook level metadata

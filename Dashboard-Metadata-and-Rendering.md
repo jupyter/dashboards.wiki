@@ -9,26 +9,26 @@ The v0 spec is currently in use across the incubating dashboard projects. It evo
 
 ## Notebook Fields
 
-The following snippet of JSON shows the fields read and written by the dashboard projects. A more formal JSON schema follows.
+The following snippet of JSON shows the fields read and written by the dashboard projects. A more formal JSON schema appears later in this document.
 
 ```
 {
   "metadata": {                             // notebook level metadata
-    "extensions": {                         // per enhancement proposal
-      "jupyter_dashboards" : {              // pypi package name
-        "version": 1,                       // spec version, TODO: allow multiple versions in a single document?
+    "extensions": {                         // per enhancement proposal, to avoid future notebook conflicts
+      "jupyter_dashboards" : {              // per enhancement proposal, pypi package name
+        "version": 1,                       // spec version
         "activeView": "<str:views key>",    // initial view to render
         "views": {
           "<str: tool defined ID 1>": {     // tool-assigned, unique layout ID
             "name": "<str>",                // user-assigned, unique human readable name
-            "type": "grid",                 // layout algorithm to use
+            "type": "grid",                 // layout algorithm to use (grid in this example view)
             "cellMargin": <uint:10>,        // margin between cells in pixels
             "cellHeight": <uint:20>,        // height in pixels of a logical row
             "numColumns": <uint:12>         // total number of logical columns
           },
           "<str: tool defined ID 2>": {     // tool-assigned, unique layout ID
             "name": "<str>",                // user-assigned, unique human readable name
-            "type": "report"                // layout algorithm to use
+            "type": "report"                // layout algorithm to use (report in this example view)
           }
         }
       }
@@ -109,16 +109,13 @@ When presented with a document having no `metadata.extensions.jupyter_dashboards
 * Should process the document as if it defines a `report` view with all cells visible.
 * May persist the implicit all-cells-visible report view to the document.
 
-When presented with a document having a `metadata.extensions.jupyter_dashboards.version` lower than what the renderer supports, the renderer:
-
-TODO
-
-When processing cells that have no view ID corresponding to the current view being displayed, a renderer with no layout-authoring capability should treat such cells as hidden in the view. On the other hand, a renderer that grants the user the ability to define a layout:
+When processing cells that have no view ID corresponding to the current view being displayed, a display-only renderer with no authoring capability should treat such cells as hidden. A renderer with layout authoring capability:
 
 * Should make a best effort attempt at determining the properties for the cell in the view based on the content of the cell.
   * e.g., Set `cell_view.hidden=false` if the cell produces no output.
   * e.g., Set `cell_view.row`, `cell_view.col`, `cell_view.width`, and `cell_view.height` to values that do not overlap other cells in a grid layout.
 * Should immediately persist such default values into the document to avoid inferring them again in the future.
+* Must allow the user to override the computed default values.
 
 ## JSON Schema
 

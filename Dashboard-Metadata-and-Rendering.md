@@ -11,8 +11,6 @@ The v0 spec is currently in use across the incubating dashboard projects. It evo
 
 The following snippet of JSON shows the fields read and written by the dashboard projects. A more formal JSON schema appears later in this document.
 
-TODO: include version number or not? if so, where do they reside?
-
 ```
 {
   "metadata": {                             // notebook level metadata
@@ -43,14 +41,14 @@ TODO: include version number or not? if so, where do they reside?
           "jupyter_dashboards": {
             "version": 1,                            // spec version
             "views": {
-              "<str: tool defined ID 1>": {          // if present, means the grid algorithm has processed this cell
+              "<str: tool defined ID 1>": {          // if present, means the grid layout algorithm has processed this cell
                 "hidden": <bool:false>,              // if cell output+widget are visible in the layout
                 "row": <uint:0>,                     // logical row position
                 "col": <uint:0>,                     // logical column position
                 "width": <uint:6>,                   // logical width
                 "height": <uint:2>                   // logical height
               },
-              "<str: tool defined ID 2>": {          // if present, means the report algorithm has processed this cell
+              "<str: tool defined ID 2>": {          // if present, means the report layout algorithm has processed this cell
                 "hidden": <bool:false>               // if cell output+widget are visible in the layout
               }
             }
@@ -121,7 +119,155 @@ When processing cells that have no view ID corresponding to the current view bei
 
 ## JSON Schema
 
-TODO
+The following schema expresses the dashboard layout specification as additions to the existing [notebook format v4 schema](https://github.com/jupyter/nbformat/blob/master/nbformat/v4/nbformat.v4.schema.json). The schema below omits any untouched portions of the notebook schema for brevity.
+
+```
+{
+    "$schema": "http://json-schema.org/draft-04/schema#",
+    "description": "IPython Notebook v4.0 JSON schema plus layouts.",
+    "properties": {
+        "metadata": {
+            "properties": {
+                "extensions": {
+                    "description": "Notebook-level namespace for extensions"
+                    "type": "object",
+                    "additionalProperties": true,
+                    "properties": {
+                        "jupyter_dashboards" : {
+                            "description": "Namespace for jupyter_dashboards notebook metadata",
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                                "version": {
+                                    "description": "Version of the metadata spec"
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 1
+                                },
+                                "activeView": {
+                                    "description": "ID of the view that should render by default",
+                                    "type": "string"
+                                },
+                                "views": {
+                                    "description": "View definition",
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "patternProperties": {
+                                        "^[a-zA-Z0-9_-]+$" : {
+                                            "type": "object",
+                                            "oneOf": [
+                                                {"$ref": #definitions/jupyter_dashboards/notebook_grid_view"},
+                                                {"$ref": #definitions/jupyter_dashboards/notebook_report_view"}
+                                            ]
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "raw_cell": {
+            "properties": {
+                "metadata": {
+                    "properties": {
+                        "extensions": {
+                            "description": "Cell-level namespace for extensions"
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
+                        }
+                    }
+                }
+            }
+        },
+        "markdown_cell": {
+            "properties": {
+                "metadata": {
+                    "properties": {
+                        "extensions": {
+                            "description": "Cell-level namespace for extensions"
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
+                        }
+                    }
+                }
+            }
+        },
+        "code_cell": {
+            "properties": {
+                "metadata": {
+                    "properties": {
+                        "extensions": {
+                            "description": "Cell-level namespace for extensions"
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
+                        }
+                    }
+                }
+            }
+        },
+        "jupyter_dashboards": {
+            "notebook_grid_view": {
+                "description": "Grid view definition",
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                    
+                }
+            },
+            "notebook_report_view": {
+                "description": "Report view definition",
+                "type": "object",
+                TODO
+            },
+            "cell_view" : {
+                "description": "Namespace for jupyter_dashboards cell metadata",
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                    "version": {
+                        "description": "Version of the metadata spec"
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1
+                    },
+                    "views": {
+                        "description": "Layout information for cell in view",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "patternProperties": {
+                            "^[a-zA-Z0-9_-]+$" : {
+                                "type": "object",
+                                "oneOf": [
+                                    {"$ref": #definitions/jupyter_dashboards/cell_grid_view"},
+                                    {"$ref": #definitions/jupyter_dashboards/cell_report_view"}
+                                ]
+                            }
+                        }
+                    }
+                }
+            },
+            "cell_grid_view": {
+                "description": "Grid view metadata for a cell",
+                "type": "object",
+                TODO
+            },
+            "cell_report_view": {
+                "description": "Report view metadata for a cell",
+                "type": "object",
+                TODO
+            },
+        }
+    }
+}
+```
+
 
 # Spec v0 (CURRENT)
 

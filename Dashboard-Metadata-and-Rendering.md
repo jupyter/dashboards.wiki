@@ -13,22 +13,22 @@ The following snippet of JSON shows the fields read and written by the dashboard
 
 ```
 {
-  "metadata": {                             // notebook level metadata
-    "extensions": {                         // per enhancement proposal, to avoid future notebook conflicts
-      "jupyter_dashboards" : {              // per enhancement proposal, pypi package name
-        "version": 1,                       // spec version
-        "activeView": "<str:views key>",    // initial view to render
+  "metadata": {                           // notebook level metadata
+    "extensions": {                       // per enhancement proposal, to avoid future notebook conflicts
+      "jupyter_dashboards" : {            // per enhancement proposal, pypi package name
+        "version": 1,                     // spec version
+        "activeView": "<str:views key>",  // initial view to render
         "views": {
-          "<str: tool defined ID 1>": {     // tool-assigned, unique layout ID
-            "name": "<str>",                // user-assigned, unique human readable name
-            "type": "grid",                 // layout algorithm to use (grid in this example view)
-            "cellMargin": <uint:10>,        // margin between cells in pixels
-            "cellHeight": <uint:20>,        // height in pixels of a logical row
-            "numColumns": <uint:12>         // total number of logical columns
+          "<str: tool defined ID 1>": {   // tool-assigned, unique layout ID
+            "name": "<str>",              // user-assigned, unique human readable name
+            "type": "grid",               // layout algorithm to use (grid in this example view)
+            "cellMargin": <uint:10>,      // margin between cells in pixels
+            "cellHeight": <uint:20>,      // height in pixels of a logical row
+            "numColumns": <uint:12>       // total number of logical columns
           },
-          "<str: tool defined ID 2>": {     // tool-assigned, unique layout ID
-            "name": "<str>",                // user-assigned, unique human readable name
-            "type": "report"                // layout algorithm to use (report in this example view)
+          "<str: tool defined ID 2>": {   // tool-assigned, unique layout ID
+            "name": "<str>",              // user-assigned, unique human readable name
+            "type": "report"              // layout algorithm to use (report in this example view)
           }
         }
       }
@@ -39,17 +39,17 @@ The following snippet of JSON shows the fields read and written by the dashboard
       "metadata": {
         "extensions": {
           "jupyter_dashboards": {
-            "version": 1,                            // spec version
+            "version": 1,                    // spec version
             "views": {
-              "<str: tool defined ID 1>": {          // if present, means the grid layout algorithm has processed this cell
-                "hidden": <bool:false>,              // if cell output+widget are visible in the layout
-                "row": <uint:0>,                     // logical row position
-                "col": <uint:0>,                     // logical column position
-                "width": <uint:6>,                   // logical width
-                "height": <uint:2>                   // logical height
+              "<str: tool defined ID 1>": {  // if present, means the grid layout algorithm has processed this cell
+                "hidden": <bool:false>,      // if cell output+widget are visible in the layout
+                "row": <uint:0>,             // logical row position
+                "col": <uint:0>,             // logical column position
+                "width": <uint:6>,           // logical width
+                "height": <uint:2>           // logical height
               },
-              "<str: tool defined ID 2>": {          // if present, means the report layout algorithm has processed this cell
-                "hidden": <bool:false>               // if cell output+widget are visible in the layout
+              "<str: tool defined ID 2>": {  // if present, means the report layout algorithm has processed this cell
+                "hidden": <bool:false>       // if cell output+widget are visible in the layout
               }
             }
           }
@@ -82,7 +82,7 @@ To display a `metadata.jupyter_dashboards.views[view_id]` with type `report` pro
 * Should wrap cell outputs that have variable length content (e.g., text) at a renderer-determined width (e.g., browser width, responsive container element, fixed width).
 * Should include a fixed amount of vertical whitespace between cell outputs.
 
-#### Grid View
+### Grid View
 
 The `grid` type positions cells in a grid with infinitely many rows and a fixed number of columns. The width and height of each cell is expressed in terms of these rows and columns. The physical height of each row is a fixed value while the width of each column is set by the renderer.
 
@@ -218,13 +218,45 @@ The following schema expresses the dashboard layout specification as additions t
                 "type": "object",
                 "additionalProperties": true,
                 "properties": {
-                    
+                    "name": {
+                        "description": "Human readable name of the view",
+                        "type": "string",
+                    },
+                    "type": {
+                        "description": "Grid view type",
+                        "enum": ["grid"]
+                    },
+                    "cellMargin": {
+                        "description": "Margin between cells in pixels",
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "cellHeight": {
+                        "description": "Height of a logical row in pixels",
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "numColumns": {
+                        "description": "Total number of logical columns",
+                        "type": "integer",
+                        "minimum": 1
+                    }
                 }
             },
             "notebook_report_view": {
                 "description": "Report view definition",
                 "type": "object",
-                TODO
+                "additionalProperties": true,
+                "properties": {
+                    "name": {
+                        "description": "Human readable name of the view",
+                        "type": "string"
+                    },
+                    "type": {
+                        "description": "Report view type",
+                        "enum": ["report"]
+                    }
+                }
             },
             "cell_view" : {
                 "description": "Namespace for jupyter_dashboards cell metadata",
@@ -256,13 +288,45 @@ The following schema expresses the dashboard layout specification as additions t
             "cell_grid_view": {
                 "description": "Grid view metadata for a cell",
                 "type": "object",
-                TODO
+                "additionalProperties": true,
+                "properties": {
+                    "hidden": {
+                        "description": "True if cell is hidden in the view"
+                        "type": "boolean"
+                    },
+                    "row": {
+                        "description": "Logical grid row",
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "col": {
+                        "description": "Logical grid column",
+                        "type": "integer",
+                        "minimum": 0
+                    },
+                    "width": {
+                        "description": "Width in logical columns",
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "height": {
+                        "description": "Height in logical rows",
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                }
             },
             "cell_report_view": {
                 "description": "Report view metadata for a cell",
                 "type": "object",
-                TODO
-            },
+                "additionalProperties": true,
+                "properties": {
+                    "hidden": {
+                        "description": "True if cell is hidden in the view"
+                        "type": "boolean"
+                    }
+                }
+            }
         }
     }
 }
@@ -329,7 +393,7 @@ To show a proper report layout, the renderer:
 * Should wrap cell outputs that have variable length content (e.g., text) at a renderer-determined width (e.g., browser width, responsive container element, fixed width).
 * Should include a fixed amount of vertical whitespace between cell outputs.
 
-#### Grid Layout
+### Grid Layout
 
 The grid layout positions cells in a grid of infinitely many rows and a fixed number of columns. The width and height of each cell is expressed in terms of these rows and columns. The physical height of each row is a fixed value while the width of each column is set by the renderer.
 

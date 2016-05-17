@@ -123,212 +123,220 @@ The following schema expresses the dashboard layout specification as additions t
 
 ```
 {
-    "$schema": "http://json-schema.org/draft-04/schema#",
-    "description": "IPython Notebook v4.0 JSON schema plus layouts.",
-    "properties": {
-        "metadata": {
-            "properties": {
-                "extensions": {
-                    "description": "Notebook-level namespace for extensions"
-                    "type": "object",
-                    "additionalProperties": true,
-                    "properties": {
-                        "jupyter_dashboards" : {
-                            "description": "Namespace for jupyter_dashboards notebook metadata",
-                            "type": "object",
-                            "additionalProperties": true,
-                            "properties": {
-                                "version": {
-                                    "description": "Version of the metadata spec"
-                                    "type": "integer",
-                                    "minimum": 1,
-                                    "maximum": 1
-                                },
-                                "activeView": {
-                                    "description": "ID of the view that should render by default",
-                                    "type": "string"
-                                },
-                                "views": {
-                                    "description": "View definition",
-                                    "type": "object",
-                                    "additionalProperties": false,
-                                    "patternProperties": {
-                                        "^[a-zA-Z0-9_-]+$" : {
-                                            "type": "object",
-                                            "oneOf": [
-                                                {"$ref": #definitions/jupyter_dashboards/notebook_grid_view"},
-                                                {"$ref": #definitions/jupyter_dashboards/notebook_report_view"}
-                                            ]
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    },
-    "definitions": {
-        "raw_cell": {
-            "properties": {
-                "metadata": {
-                    "properties": {
-                        "extensions": {
-                            "description": "Cell-level namespace for extensions"
-                            "type": "object",
-                            "additionalProperties": true,
-                            "properties": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
-                        }
-                    }
-                }
-            }
-        },
-        "markdown_cell": {
-            "properties": {
-                "metadata": {
-                    "properties": {
-                        "extensions": {
-                            "description": "Cell-level namespace for extensions"
-                            "type": "object",
-                            "additionalProperties": true,
-                            "properties": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
-                        }
-                    }
-                }
-            }
-        },
-        "code_cell": {
-            "properties": {
-                "metadata": {
-                    "properties": {
-                        "extensions": {
-                            "description": "Cell-level namespace for extensions"
-                            "type": "object",
-                            "additionalProperties": true,
-                            "properties": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
-                        }
-                    }
-                }
-            }
-        },
-        "jupyter_dashboards": {
-            "notebook_grid_view": {
-                "description": "Grid view definition",
-                "type": "object",
-                "additionalProperties": true,
-                "properties": {
-                    "name": {
-                        "description": "Human readable name of the view",
-                        "type": "string",
-                    },
-                    "type": {
-                        "description": "Grid view type",
-                        "enum": ["grid"]
-                    },
-                    "cellMargin": {
-                        "description": "Margin between cells in pixels",
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "cellHeight": {
-                        "description": "Height of a logical row in pixels",
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "numColumns": {
-                        "description": "Total number of logical columns",
-                        "type": "integer",
-                        "minimum": 1
-                    }
-                }
-            },
-            "notebook_report_view": {
-                "description": "Report view definition",
-                "type": "object",
-                "additionalProperties": true,
-                "properties": {
-                    "name": {
-                        "description": "Human readable name of the view",
-                        "type": "string"
-                    },
-                    "type": {
-                        "description": "Report view type",
-                        "enum": ["report"]
-                    }
-                }
-            },
-            "cell_view" : {
-                "description": "Namespace for jupyter_dashboards cell metadata",
-                "type": "object",
-                "additionalProperties": true,
-                "properties": {
-                    "version": {
-                        "description": "Version of the metadata spec"
-                        "type": "integer",
-                        "minimum": 1,
-                        "maximum": 1
-                    },
-                    "views": {
-                        "description": "Layout information for cell in view",
-                        "type": "object",
-                        "additionalProperties": false,
-                        "patternProperties": {
-                            "^[a-zA-Z0-9_-]+$" : {
-                                "type": "object",
-                                "oneOf": [
-                                    {"$ref": #definitions/jupyter_dashboards/cell_grid_view"},
-                                    {"$ref": #definitions/jupyter_dashboards/cell_report_view"}
-                                ]
-                            }
-                        }
-                    }
-                }
-            },
-            "cell_grid_view": {
-                "description": "Grid view metadata for a cell",
-                "type": "object",
-                "additionalProperties": true,
-                "properties": {
-                    "hidden": {
-                        "description": "True if cell is hidden in the view"
-                        "type": "boolean"
-                    },
-                    "row": {
-                        "description": "Logical grid row",
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "col": {
-                        "description": "Logical grid column",
-                        "type": "integer",
-                        "minimum": 0
-                    },
-                    "width": {
-                        "description": "Width in logical columns",
-                        "type": "integer",
-                        "minimum": 1
-                    },
-                    "height": {
-                        "description": "Height in logical rows",
-                        "type": "integer",
-                        "minimum": 1
-                    }
-                }
-            },
-            "cell_report_view": {
-                "description": "Report view metadata for a cell",
-                "type": "object",
-                "additionalProperties": true,
-                "properties": {
-                    "hidden": {
-                        "description": "True if cell is hidden in the view"
-                        "type": "boolean"
-                    }
-                }
-            }
-        }
-    }
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "IPython Notebook v4.0 JSON schema plus layouts.",
+	"properties": {
+		"metadata": {
+			"properties": {
+				"extensions": {
+					"description": "Notebook-level namespace for extensions",
+					"type": "object",
+					"additionalProperties": true,
+					"properties": {
+						"jupyter_dashboards": {
+							"description": "Namespace for jupyter_dashboards notebook metadata",
+							"type": "object",
+							"additionalProperties": true,
+							"properties": {
+								"version": {
+									"description": "Version of the metadata spec",
+									"type": "integer",
+									"minimum": 1,
+									"maximum": 1
+								},
+								"activeView": {
+									"description": "ID of the view that should render by default",
+									"type": "string"
+								},
+								"views": {
+									"description": "View definition",
+									"type": "object",
+									"additionalProperties": false,
+									"patternProperties": {
+										"^[a-zA-Z0-9_-]+$": {
+											"type": "object",
+											"oneOf": [{
+												"$ref": "#definitions / jupyter_dashboards / notebook_grid_view "
+											}, {
+												"$ref": "#definitions / jupyter_dashboards / notebook_report_view "
+											}]
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"definitions": {
+		"raw_cell": {
+			"properties": {
+				"metadata": {
+					"properties": {
+						"extensions": {
+							"description": "Cell-level namespace for extensions",
+							"type": "object",
+							"additionalProperties": true,
+							"properties": {
+								"jupyter_dashboards": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
+							}
+						}
+					}
+				}
+			}
+		},
+		"markdown_cell": {
+			"properties": {
+				"metadata": {
+					"properties": {
+						"extensions": {
+							"description": "Cell-level namespace for extensions",
+							"type": "object",
+							"additionalProperties": true,
+							"properties": {
+								"jupyter_dashboards": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
+							}
+						}
+					}
+				}
+			}
+		},
+		"code_cell": {
+			"properties": {
+				"metadata": {
+					"properties": {
+						"extensions": {
+							"description": "Cell-level namespace for extensions",
+							"type": "object",
+							"additionalProperties": true,
+							"properties": {
+								"jupyter_dashboards": {"$ref": "#definitions/jupyter_dashboards/cell_view"}
+							}
+						}
+					}
+				}
+			}
+		},
+		"jupyter_dashboards": {
+			"notebook_grid_view": {
+				"description": "Grid view definition",
+				"type": "object",
+				"additionalProperties": true,
+				"properties": {
+					"name": {
+						"description": "Human readable name of the view",
+						"type": "string"
+					},
+					"type": {
+						"description": "Grid view type",
+						"enum": ["grid"]
+					},
+					"cellMargin": {
+						"description": "Margin between cells in pixels",
+						"type": "integer",
+						"minimum": 0
+					},
+					"cellHeight": {
+						"description": "Height of a logical row in pixels",
+						"type": "integer",
+						"minimum": 0
+					},
+					"numColumns": {
+						"description": "Total number of logical columns",
+						"type": "integer",
+						"minimum": 1
+					}
+				}
+			},
+			"notebook_report_view": {
+				"description": "Report view definition",
+				"type": "object",
+				"additionalProperties": true,
+				"properties": {
+					"name": {
+						"description": "Human readable name of the view",
+						"type": "string"
+					},
+					"type": {
+						"description": "Report view type",
+						"enum": ["report"]
+					}
+				}
+			},
+			"cell_view": {
+				"description": "Namespace for jupyter_dashboards cell metadata",
+				"type": "object",
+				"additionalProperties": true,
+				"properties": {
+					"version": {
+						"description": "Version of the metadata spec",
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 1
+					},
+					"views": {
+						"description": "Layout information for cell in view",
+						"type": "object",
+						"additionalProperties": false,
+						"patternProperties": {
+							"^[a-zA-Z0-9_-]+$": {
+								"type": "object",
+								"oneOf": [{
+									"$ref": "#definitions / jupyter_dashboards / cell_grid_view "
+								}, {
+									"$ref": "#definitions / jupyter_dashboards / cell_report_view "
+								}]
+							}
+						}
+					}
+				}
+			},
+			"cell_grid_view": {
+				"description": "Grid view metadata for a cell",
+				"type": "object",
+				"additionalProperties": true,
+				"properties": {
+					"hidden": {
+						"description": "True if cell is hidden in the view",
+						"type": "boolean"
+					},
+					"row": {
+						"description": "Logical grid row",
+						"type": "integer",
+						"minimum": 0
+					},
+					"col": {
+						"description": "Logical grid column",
+						"type": "integer",
+						"minimum": 0
+					},
+					"width": {
+						"description": "Width in logical columns",
+						"type": "integer",
+						"minimum": 1
+					},
+					"height": {
+						"description": "Height in logical rows",
+						"type": "integer",
+						"minimum": 1
+					}
+				}
+			},
+			"cell_report_view": {
+				"description": "Report view metadata for a cell",
+				"type": "object",
+				"additionalProperties": true,
+				"properties": {
+					"hidden": {
+						"description": "True if cell is hidden in the view",
+						"type": "boolean"
+					}
+				}
+			}
+		}
+	}
 }
 ```
 

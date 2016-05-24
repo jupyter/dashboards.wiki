@@ -1,3 +1,19 @@
+# May 2016 Update
+
+Per the [roadmap discussion](https://github.com/jupyter/roadmap#dashboarding) we had at the Jupyter dev meeting in March:
+
+* We have documented the current v0 layout metadata for our extension (https://github.com/jupyter-incubator/dashboards/wiki/Dashboard-Metadata-and-Rendering#spec-v0-current)
+* We have drafted our proposed v1 layout metadata for future extensibility (https://github.com/jupyter-incubator/dashboards/wiki/Dashboard-Metadata-and-Rendering#spec-v1-draft)
+* We have submitted a minor enhancement proposal to see if consensus will form around shared layout (or general extension) metadata (https://github.com/jupyter/enhancement-proposals/pull/15)
+* We plan to complete the adoption of our v1 metadata format in mid-to-late June across the incubating dashboard projects
+	* https://github.com/jupyter-incubator/dashboards/milestones/0.6.0
+	* https://github.com/jupyter-incubator/dashboards_bundlers/milestones/0.8.0
+	* https://github.com/jupyter-incubator/dashboards_server/milestones/0.7.0
+* We plan to submit a proposal for graduation of the 0.6.0 version of the dashboard layout extension.
+* We plan to continue to work with the community about how dashboard bundling and serving graduate, and how dashboarding features materialize in Juptyer Lab.
+
+In addition, we have opened the https://github.com/jupyter-incubator/dashboards_setup repo with docker-compose, Cloud Foundry, and tmpnb recipes for deploying the dashboard related assets for use beyond development.
+
 # March 2016 Update
 
 We've completed most of the original roadmap as planned. At the moment we have:
@@ -32,9 +48,9 @@ Along the way we learned more about common deployment scenarios and aligned more
 
 * **DONE as of declwidgets 0.5.0 release** Improve support for interactive widgets beyond ipywidgets to support declarative widgets (https://github.com/jupyter-incubator/dashboards_server/issues/133, https://github.com/jupyter-incubator/declarativewidgets/issues/141#issuecomment-192493710) and possibly other libraries not built atop ipywidgets (e.g., matplotlib, bokeh, plot.ly: https://github.com/jupyter-incubator/dashboards_server/issues/108)
 * **DONE** Move beyond a single user, shared auth scheme to support multiple user accounts with pluggable authentication (https://github.com/jupyter-incubator/dashboards_server/issues/123)
-* Take an initial pass at user authorization levels for dashboard access (https://github.com/jupyter-incubator/dashboards_server/issues/124)
-* Redo the threat analysis on the 0.4.0 version of the [Jupyter dashboards server](https://github.com/jupyter-incubator/dashboards_server)
-* Continue to work with the rest of the Jupyter community on how to move dashboards beyond incubation (e.g., see [Spring dev meeting agenda](https://jupyter.hackpad.com/Spring-2016-all-hands-Dev-Meeting-Agenda-h0y1TIAWxz1))
+* **PASS for now** ~~Take an initial pass at user authorization levels for dashboard access (https://github.com/jupyter-incubator/dashboards_server/issues/124)~~
+* **WIP** Redo the threat analysis on the ~~0.4.0~~ 0.6.0 version of the [Jupyter dashboards server](https://github.com/jupyter-incubator/dashboards_server) (https://github.com/jupyter-incubator/dashboards_server/issues/196)
+* **IN ROADMAP https://github.com/jupyter/roadmap#dashboarding** Continue to work with the rest of the Jupyter community on how to move dashboards beyond incubation (e.g., see [Spring dev meeting agenda](https://jupyter.hackpad.com/Spring-2016-all-hands-Dev-Meeting-Agenda-h0y1TIAWxz1))
 
 # December 2015
 

@@ -1,7 +1,7 @@
 **Table of Contents**
 
 * Threat Analysis Update (2016-05-24)
-* [Baseline Threat Analysis (2016-12-08)](baseline-threat-analysis-2016-12-08)
+* [Baseline Threat Analysis (2016-12-08)](#baseline-threat-analysis-2016-12-08)
 
 # Threat Analysis Update (DRAFT: 2016-05-24)
 

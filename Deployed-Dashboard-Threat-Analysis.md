@@ -1,29 +1,7 @@
 **Table of Contents**
 
-* [Threat Analysis Update (2016-05-24)]
-    * System Overview
-    * System Assumptions / External Dependencies
-    * Security Objectives
-    * Data Flow
-    * Entry Points
-    * Assets
-    * Threats
-    * Current Vulnerabilities
-    * Desired Trust levels
-    * Initial Planned Countermeasures
-    * Remaining Vulnerabilities
-* [Baseline Threat Analysis (2016-12-08))](#spec-v0-current)
-    * System Overview
-    * System Assumptions / External Dependencies
-    * Security Objectives
-    * Data Flow
-    * Entry Points
-    * Assets
-    * Threats
-    * Current Vulnerabilities
-    * Desired Trust levels
-    * Initial Planned Countermeasures
-    * Remaining Vulnerabilities
+* Threat Analysis Update (2016-05-24)
+* [Baseline Threat Analysis (2016-12-08)](baseline-threat-analysis-2016-12-08)
 
 # Threat Analysis Update (DRAFT: 2016-05-24)
 

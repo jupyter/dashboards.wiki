@@ -1,6 +1,6 @@
 **Table of Contents**
 
-* Threat Analysis Update (2016-05-24)
+* [Threat Analysis Update (2016-05-24)](#threat-analysis-update-2016-05-24)
 * [Baseline Threat Analysis (2016-12-08)](#baseline-threat-analysis-2016-12-08)
 
 # Threat Analysis Update (2016-05-24)
@@ -49,7 +49,7 @@ None.
 
 ## System Assumptions / External Dependencies
 
-    * The dashboard server frontend runs in a browser environment that properly secures cookies, SSL connections, etc.
+* The dashboard server frontend runs in a browser environment that properly secures cookies, SSL connections, etc.
 * The dashboard server backend and kernel gateway run on one or more cloud hosts that properly isolate tenants, secure networks connections, etc.
 * The kernel executes in an environment having all of the necessary libraries for a particular dashboard.
 
@@ -63,7 +63,7 @@ None.
 
 ## Data Flow
 
-[](./images/update_data_flow.png)
+![](./images/update_data_flow.png)
 
 1. An anonymous user visits the URL of a deployed dashboard on a dashboard server configured with an authentication provider.
 2. The dashboard server frontend shows a login form to the user.

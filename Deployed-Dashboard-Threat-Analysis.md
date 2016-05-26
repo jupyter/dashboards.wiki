@@ -3,7 +3,7 @@
 * Threat Analysis Update (2016-05-24)
 * [Baseline Threat Analysis (2016-12-08)](#baseline-threat-analysis-2016-12-08)
 
-# Threat Analysis Update (DRAFT: 2016-05-24)
+# Threat Analysis Update (2016-05-24)
 
 This section contains an analysis of the threats against dashboards deployed using the latest versions of the [jupyter_dashboards](https://github.com/jupyter-incubator/dashboards), [jupyter_dashboards_bundlers](https://github.com/jupyter-incubator/dashboards_bundlers), [jupyter-dashboards-server](https://github.com/jupyter-incubator/dashboards_server), and [kernel_gateway](https://github.com/jupyter/kernel_gateway) components. These components were designed and implemented with the security threats from the original analysis in mind. The goal of this section is to identify remaining threats against deployed dashboards.
 
@@ -49,7 +49,7 @@ None.
 
 ## System Assumptions / External Dependencies
 
-* The dashboard server frontend runs in a browser environment that properly secures cookies, SSL connections, etc.
+    * The dashboard server frontend runs in a browser environment that properly secures cookies, SSL connections, etc.
 * The dashboard server backend and kernel gateway run on one or more cloud hosts that properly isolate tenants, secure networks connections, etc.
 * The kernel executes in an environment having all of the necessary libraries for a particular dashboard.
 
@@ -63,7 +63,7 @@ None.
 
 ## Data Flow
 
-TODO: new image
+[](./images/update_data_flow.png)
 
 1. An anonymous user visits the URL of a deployed dashboard on a dashboard server configured with an authentication provider.
 2. The dashboard server frontend shows a login form to the user.
@@ -78,8 +78,8 @@ TODO: new image
 11. The kernel gateway launches a kernel and responds with metadata about it.
 12. The dashboard server backend associates the kernel ID with the client and notebook source.
 13. The dashboard server forwards the kernel UUID to its frontend.
-14. The frontend initiates a Websocket connection to the dashboard server backend resource for the given kernel UUID.
-15. TODO: continue
+14. The frontend establishes a Websocket connection with the dashboard server backend resource for the kernel UUID.
+15. The dashboard server filters and proxies Websocket messages to and from the kernel gateway for the kernel UUID.
 
 ## Entry Points
 
@@ -147,12 +147,13 @@ TODO: new image
 * Unauthorized users may guess weak dashboard credentials, API keys, administrator credentials, etc.
 * Notebook-dashboard authors may write code may grant unintentional permissions to dashboard users (e.g., write access to data stores).
 * Notebook-dashboard authors may use widget libraries that allow arbitrary code execution, intentionally or unintentionally.
-* Notebook-dashboard authors may write malicious code that snoops on other kernels in the cluster.
-* Administrator access to dashboards and kernels is virtually unlimited
+* Notebook-dashboard authors may write malicious code to execute on kernels.
+* Administrator access to dashboards and kernels is virtually unlimited.
 
 ## Planned Countermeasures
 
-TODO
+* Ensure that kernel processes cannot pull secrets from the kernel gateway environment.
+* Continue to restrict the set of Jupyter protocol messages allowed between the dashboard frontend and kernel backend.
 
 ----
 
@@ -216,7 +217,7 @@ None.
 
 ## Data Flow
 
-![](./images/current.png)
+![](./images/baseline_data_flow.png)
 
 1. An anonymous user visits the URL of a deployed dashboard.
 2. The dashboard backend responds with the dashboard frontend HTML containing configuration, code, and pointers to CSS/JS.
@@ -277,7 +278,7 @@ None.
 
 ## Initial Planned Countermeasures
 
-![](./images/countermeasures.png)
+![](./images/baseline_countermeasures.png)
 
 * The dashboard backend requires user authentication before it responds to any other browser request. The dashboard backend uses a session cookie to track authentication.
 * The dashboard frontend does not contain the code from the notebook. Rather, the dashboard backend holds the code and acts as a proxy between the frontend and a kernel.

@@ -1,4 +1,6 @@
-## Overview 
+# Jupyter Dashboards
+
+![](https://github.com/jupyter-incubator/dashboards/raw/master/etc/dashboards_intro.png)
 
 The jupyter-incubator dashboards effort covers:
 

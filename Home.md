@@ -8,7 +8,7 @@ The jupyter-incubator dashboards effort covers:
 * Bundling notebooks and associated assets for deployment as dashboards https://github.com/jupyter-incubator/dashboards_bundlers)
 * Serving notebook-defined dashboards as standalone web apps (https://github.com/jupyter-incubator/dashboards_server)
 
-It is also has close ties to jupyter-incubator/declarativewidgets which provides one way (but not the only way) of enabling rich interactivity in notebook-defined dashboards.
+It is also has close ties to [jupyter-incubator/declarativewidgets](https://github.com/jupyter-incubator/declarativewidgets) which provides one way (but not the only way) of enabling rich interactivity in notebook-defined dashboards.
 
 Taken together, these components are designed to facilitate the following use case:
 
@@ -24,6 +24,6 @@ This animation demonstrates the desired end-to-end workflow:
 
 ![](https://ibm.box.com/shared/static/t9zfbloipanirdm8u0vg3ggbmp5c1q8p.gif)
 
-This workflow requires multiple Jupyter components working in concert:
+This workflow requires multiple Jupyter components working in concert. The [jupyter-incubator/dashboards_setup](https://github.com/jupyter-incubator/dashboards_setup) repository has a variety of starter recipes for deploying these components using Docker, Cloud Foundry, tmpnb, etc.
 
 ![](https://github.com/jupyter-incubator/dashboards_server/blob/master/etc/simple_deploy.png)

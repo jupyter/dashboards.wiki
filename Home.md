@@ -26,7 +26,7 @@ Taken together, these components enable the following workflow:
 
 The following animation shows this workflow in action using one of the many example notebook-dashboards available in the project:
 
-![](https://ibm.box.com/shared/static/t9zfbloipanirdm8u0vg3ggbmp5c1q8p.gif)
+<img src="https://ibm.box.com/shared/static/t9zfbloipanirdm8u0vg3ggbmp5c1q8p.gif" />
 
 ## Value
 

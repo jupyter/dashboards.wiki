@@ -6,7 +6,7 @@ Alice is a Jupyter Notebook user. Alice prototypes data access, modeling, plotti
 
 ## Solution
 
-The Jupyter Dashboards effort covers:
+The Jupyter dashboards effort covers:
 
 * Arranging notebook outputs in a grid- or report-like layout (https://github.com/jupyter-incubator/dashboards)
 * Bundling notebooks and associated assets for deployment as dashboards https://github.com/jupyter-incubator/dashboards_bundlers)
@@ -16,7 +16,7 @@ It is also has close ties to [jupyter-incubator/declarativewidgets](https://gith
 
 Taken together, these components enable the following workflow:
 
-![](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/workflow.png)
+![Jupyter dashboards workflow](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/workflow.png)
 
 1. Alice authors a notebook document using Jupyter Notebook. She adds visualizations and interactive widgets.
 2. Alice arranges her notebook cells in a grid- or report-like dashboard layout.
@@ -24,18 +24,17 @@ Taken together, these components enable the following workflow:
 4. Bob visits the dashboards server and interacts with Alice's notebook-turned-dashboard application.
 5. Alice updates her notebook with new features and redeploys it to the dashboards server.
 
-The following animation shows this workflow in action using one of the many example notebook-dashboards available in the project:
-
-<img src="https://ibm.box.com/shared/static/t9zfbloipanirdm8u0vg3ggbmp5c1q8p.gif" />
+[Click here to see an animation](https://ibm.box.com/shared/static/t9zfbloipanirdm8u0vg3ggbmp5c1q8p.gif) showing this workflow in action using one of the [many example notebook-dashboards](https://github.com/jupyter-incubator/dashboards/tree/master/etc/notebooks) available in the project.
 
 ## Value
 
 Jupyter Dashboards facilitate the transition from research and exploration in notebooks to the deployment of just-good-enough web applications for non-notebook users.
 
-![](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/methodology.png)
+![CRISP-DM with respect to notebooks](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/methodology.png)
 
 ## Get Started
 
-This workflow requires multiple Jupyter components working in concert. The [jupyter-incubator/dashboards_setup](https://github.com/jupyter-incubator/dashboards_setup) repository has a variety of starter recipes for deploying these components using Docker, Cloud Foundry, tmpnb, etc.
+* Try the demo notebooks on a public tmpnb instance at  http://jupyter.cloudet.xyz
+* See the  [jupyter-incubator/dashboards_setup](https://github.com/jupyter-incubator/dashboards_setup) repository for starter recipes to help you deploy the necssary components yourself using Docker, Cloud Foundry, tmpnb, etc.
 
-![](https://github.com/jupyter-incubator/dashboards_server/blob/master/etc/simple_deploy.png)
+![Jupyter dashboards components](https://github.com/jupyter-incubator/dashboards_server/blob/master/etc/simple_deploy.png)

@@ -16,7 +16,7 @@ It is also has close ties to [jupyter-incubator/declarativewidgets](https://gith
 
 Taken together, these components enable the following workflow:
 
-![](./images/workflow.png)
+![](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/workflow.png)
 
 1. Alice authors a notebook document using Jupyter Notebook. She adds visualizations and interactive widgets.
 2. Alice arranges her notebook cells in a grid- or report-like dashboard layout.
@@ -32,7 +32,7 @@ The following animation shows this workflow in action using one of the many exam
 
 Jupyter Dashboards facilitate the transition from research and exploration in notebooks to the deployment of just-good-enough web applications for non-notebook users.
 
-![](./images/methodology.png)
+![](https://raw.githubusercontent.com/wiki/jupyter-incubator/dashboards/images/methodology.png)
 
 ## Get Started
 

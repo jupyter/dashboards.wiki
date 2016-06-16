@@ -1,8 +1,12 @@
 # Jupyter Dashboards
 
-![](https://github.com/jupyter-incubator/dashboards/raw/master/etc/dashboards_intro.png)
+## Problem
 
-The jupyter-incubator dashboards effort covers:
+Alice is a Jupyter Notebook user. Alice prototypes data access, modeling, plotting, interactivity, etc. in a notebook. Now Alice needs to deliver a dynamic dashboard for non-notebook users. Today, Alice must step outside Jupyter Notebook and build a separate web application. Alice cannot simply transform her notebook into a secure, standalone dashboard application.
+
+## Solution
+
+The Jupyter Dashboards effort covers:
 
 * Arranging notebook outputs in a grid- or report-like layout (https://github.com/jupyter-incubator/dashboards)
 * Bundling notebooks and associated assets for deployment as dashboards https://github.com/jupyter-incubator/dashboards_bundlers)
@@ -10,19 +14,27 @@ The jupyter-incubator dashboards effort covers:
 
 It is also has close ties to [jupyter-incubator/declarativewidgets](https://github.com/jupyter-incubator/declarativewidgets) which provides one way (but not the only way) of enabling rich interactivity in notebook-defined dashboards.
 
-Taken together, these components are designed to facilitate the following use case:
+Taken together, these components enable the following workflow:
 
-* Alice authors a notebook document using Jupyter Notebook.
-* Alice adds a dashboard layout to her notebook using the jupyter_dashboards extension.
-* Alice associates required frontend assets with her notebook.
-* Alice one-click deploys her notebook and associated assets to a jupyter_dashboards_server using jupyter_dashboards_bundlers.
-* Bob visits the dashboards server.
-* Bob interacts with Alice's notebook as a dashboard.
-* Alice updates her notebook and redeploys it to the dashboards server.
+![](images/workflow.png)
 
-This animation demonstrates the desired end-to-end workflow:
+1. Alice authors a notebook document using Jupyter Notebook. She adds visualizations and interactive widgets.
+2. Alice arranges her notebook cells in a grid- or report-like dashboard layout.
+3. Alice one-click deploys her notebook and associated assets to a Jupyter Dashboards server.
+4. Bob visits the dashboards server and interacts with Alice's notebook-turned-dashboard application.
+5. Alice updates her notebook with new features and redeploys it to the dashboards server.
+
+The following animation shows this workflow in action using one of the many example notebook-dashboards available in the project:
 
 ![](https://ibm.box.com/shared/static/t9zfbloipanirdm8u0vg3ggbmp5c1q8p.gif)
+
+## Value
+
+Jupyter Dashboards facilitate the transition from research and exploration in notebooks to the deployment of just-good-enough web applications for non-notebook users.
+
+![](images/methodology.png)
+
+## Get Started
 
 This workflow requires multiple Jupyter components working in concert. The [jupyter-incubator/dashboards_setup](https://github.com/jupyter-incubator/dashboards_setup) repository has a variety of starter recipes for deploying these components using Docker, Cloud Foundry, tmpnb, etc.
 

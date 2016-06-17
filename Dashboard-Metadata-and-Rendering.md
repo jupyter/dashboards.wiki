@@ -3,23 +3,21 @@ This page documents:
 1. The fields written to notebook documents (`.ipynb` files) by the `jupyter-incubator/dashboards` extension
 2. The interpretation of these fields used in `jupyter-incubator/dashboards`, `jupyter-incubator/dashboards_bundlers`, and `jupyter-incubator/dashboards_server` to render a notebook as a dashboard.
 
-The v0 spec is currently in use across the incubating dashboard projects. It evolved as the projects evolved and deserves revision based on lessons learned. We are drafting v1 of the spec in order to remove old monikers, make room for future improvements (e.g., aligning with [a layout specification adopted by the community](https://github.com/jupyter/enhancement-proposals/pull/15)), and [progress the incubating projects toward graduation](https://github.com/jupyter/roadmap/pull/8/files#diff-04c6e90faac2675aa89e2176d2eec7d8R220).
-
 **Table of Contents**
 
-* [Spec v1 (DRAFT)](#spec-v1-draft)
+* [Spec v1 (CURRENT)](#spec-v1-current)
   * [Notebook Fields](#notebook-fields)
   * [Rendering](#rendering)
     * [Report View](#report-view)
     * [Grid View](#grid-view)
-* [Spec v0 (CURRENT)](#spec-v0-current)
+* [Spec v0](#spec-v0)
   * [Notebook Fields](#notebook-fields-1)
   * [Rendering](#rendering-1)
     * [Report Layout](#report-layout)
     * [Grid Layout](#grid-layout) 
 
 
-# Spec v1 (DRAFT)
+# Spec v1 (CURRENT)
 
 ## Notebook Fields
 
@@ -355,7 +353,7 @@ The following schema expresses the dashboard layout specification as additions t
 ```
 
 
-# Spec v0 (CURRENT)
+# Spec v0
 
 ## Notebook Fields
 

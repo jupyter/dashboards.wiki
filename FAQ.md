@@ -1,3 +1,5 @@
+**WARNING**: This page is very out of date. Start at the top of this wiki to get a better sense of what's supported today.
+
 # FAQ
 
 ### When will be the first release (supporting minimally [secure external dashboard deployment](Deployed Dashboard Threat Analysis))?

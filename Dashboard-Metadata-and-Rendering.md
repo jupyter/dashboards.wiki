@@ -1,3 +1,7 @@
+# DEPRECATED: See http://jupyter-dashboards-layout.readthedocs.io/en/latest/metadata.html for the latest information about the dashboards metadata and rendering. This page remains for historical purposes.
+
+----
+
 This page documents:
 
 1. The fields written to notebook documents (`.ipynb` files) by the `jupyter-incubator/dashboards` extension

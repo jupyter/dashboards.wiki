@@ -1,7 +1,7 @@
 **Table of Contents**
 
 * [Threat Analysis Update (2016-05-24)](#threat-analysis-update-2016-05-24)
-* [Baseline Threat Analysis (2016-12-08)](#baseline-threat-analysis-2016-12-08)
+* [Baseline Threat Analysis (2015-12-08)](#baseline-threat-analysis-2016-12-08)
 
 # Threat Analysis Update (2016-05-24)
 
@@ -157,7 +157,7 @@ None.
 
 ----
 
-# Baseline Threat Analysis (2016-12-08)
+# Baseline Threat Analysis (2015-12-08)
 
 This section contains an analysis of the threats against dashboards deployed using the 0.1.0.dev version of the `jupyter_dashboards` extension from https://github.com/jupyter-incubator/dashboards. This early version of the project is built atop components designed to allow anonymous, public access to interactive dashboards. As such, numerous threats and vulnerabilities are to be expected. The goal is to document these in order to properly design and implementat the first security mechanisms for private dashboards.
 

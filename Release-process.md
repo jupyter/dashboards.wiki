@@ -1,1 +1,0 @@
-Moved to http://jupyter-dashboards-layout.readthedocs.io/en/latest/maintenance.html#make-a-release
